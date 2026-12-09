@@ -109,10 +109,14 @@ For GitHub Pages: Settings → Pages → deploy from this branch, root folder.
   "Holcombe Family Dentistry", and asks us to recommend. The site currently uses
   "Zachary Holcombe D.M.D. General Dentistry" (the `PRACTICE` constant in `tools/build.py`).
   Whatever is chosen must match the Google Business Profile name exactly.
-- **Appointment request form** (`contact.html#request`) uses Netlify Forms. In Netlify, open
-  **Forms → Enable form detection**, redeploy, then add an email notification under
-  **Forms → Form notifications** so requests reach the office. The form asks patients not to
-  include detailed medical information.
+- **Appointment request form** (`contact.html#request`) posts to the Netlify Function
+  `netlify/functions/submit-contact.mjs`, which validates the request and emails the office
+  through **Resend** (the only email sender for this form; it no longer uses Netlify Forms). It
+  reads `RESEND_API_KEY`, `FORM_FROM_EMAIL` and `FORM_TO_EMAIL` from Netlify's environment
+  variables, never from the repo. The sending domain in `FORM_FROM_EMAIL` (zacharysholcombe.com)
+  must be verified in Resend. The page goes to `thank-you.html` only after Resend accepts the
+  email; on failure the visitor's entries stay in the form. Attachments and any field not on the
+  form are ignored. Tests (Resend mocked, nothing is sent): `node --test tools/test-submit-contact.mjs`.
 - **Wisdom teeth**: the oral surgery page says Dr. Holcombe will decide whether wisdom teeth are
   removed in the office or referred to an oral surgeon. Confirm this matches how he works.
 - **Medical review line**: if Dr. Holcombe reviews and approves the service pages, we can add a

@@ -1017,23 +1017,24 @@ contact = f"""<section class="page-hero">
 <section class="section section--mist" id="request" style="scroll-margin-top:110px">
   <div class="container">
     <h2 class="center">Appointment Request</h2>
-    <p class="section__intro">Tell us a little about what you need and when you’re available, and our office will call you to confirm a time. This is a request — your appointment isn’t booked until we confirm it with you. For a dental emergency, please call <a href="{TEL}">{PHONE}</a>.</p>
-    <form class="request-form" name="appointment-request" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="company">
-      <input type="hidden" name="form-name" value="appointment-request">
+    <p class="section__intro">Tell us a little about what you need and when you’re available, and our office will call you to find a time that works. This is a request — your appointment isn’t booked until we confirm it with you. For a dental emergency, please call <a href="{TEL}">{PHONE}</a>.</p>
+    <form class="request-form" name="appointment-request" method="POST" action="/.netlify/functions/submit-contact">
       <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <div class="form-grid">
-        <label>First and last name *<input name="name" autocomplete="name" required></label>
-        <label>Phone *<input name="phone" type="tel" autocomplete="tel" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>First and last name *<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+        <label>Phone *<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254"></label>
         <label>I am a…<select name="patient-type"><option>New patient</option><option>Current patient</option></select></label>
         <label>Reason for visit<select name="reason">
           <option>Checkup &amp; cleaning</option><option>Toothache or emergency</option><option>Crown, bridge or filling</option>
           <option>Cosmetic dentistry</option><option>Child’s visit</option><option>Dentures or implant restoration</option><option>Other</option>
         </select></label>
-        <label>Preferred days &amp; times<input name="availability" placeholder="e.g. Tuesday or Wednesday mornings"></label>
+        <label>Preferred days &amp; times to call<input name="availability" maxlength="120" placeholder="e.g. Tuesday or Wednesday mornings"></label>
       </div>
-      <label>Anything else we should know?<textarea name="message" rows="4" placeholder="Please don’t include detailed medical information."></textarea></label>
+      <label>Anything else we should know?<textarea name="message" rows="4" maxlength="1000" placeholder="Please don’t include detailed medical information."></textarea></label>
+      <p class="form-note">For your privacy, please don’t include detailed health or medical information. We’ll talk about your visit when we call.</p>
       <button class="btn" type="submit">Send Request</button>
+      <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
   </div>
 </section>

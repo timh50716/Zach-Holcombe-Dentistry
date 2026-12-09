@@ -63,6 +63,52 @@
     vToggle.addEventListener('click', function () { setPaused(!video.paused); });
   }
 
+  // Appointment request: send to the submit-contact function (which emails the office via
+  // Resend). Go to the thank-you page only after the email is accepted; on any failure keep
+  // everything the visitor typed and show why. One request at a time.
+  var reqForm = document.querySelector('form.request-form');
+  if (reqForm && window.fetch && window.FormData) {
+    var reqStatus = reqForm.querySelector('.form-status');
+    var reqButton = reqForm.querySelector('[type="submit"]');
+    var reqLabel = reqButton.textContent;
+    var reqSending = false;
+    var reqFail = function (body) {
+      reqSending = false;
+      reqButton.disabled = false;
+      reqButton.textContent = reqLabel;
+      var fieldErrors = (body && body.fields) || {};
+      Array.prototype.forEach.call(reqForm.elements, function (el) {
+        if (el.name) el.setAttribute('aria-invalid', fieldErrors[el.name] ? 'true' : 'false');
+      });
+      var messages = Object.keys(fieldErrors).map(function (k) { return fieldErrors[k]; });
+      reqStatus.className = 'form-status form-status--error';
+      reqStatus.textContent = (messages.length ? messages.join(' ') : ((body && body.error) || 'We couldn\u2019t send your request.')) +
+        ' Your information is still filled in \u2014 please try again, or call 828-684-3839.';
+      reqStatus.focus();
+    };
+    reqForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (reqSending) return;
+      reqSending = true;
+      reqButton.disabled = true;
+      reqButton.textContent = 'Sending\u2026';
+      reqStatus.className = 'form-status';
+      reqStatus.textContent = '';
+      var data = {};
+      new FormData(reqForm).forEach(function (value, key) { data[key] = value; });
+      fetch(reqForm.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok || !body.ok) throw body;
+          window.location.href = 'thank-you.html';
+        });
+      }).catch(reqFail);
+    });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
