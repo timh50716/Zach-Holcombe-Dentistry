@@ -675,7 +675,18 @@ home = f"""<section class="hero">
 
 {reviews_section()}
 
-{visit_section()}"""
+{visit_section()}
+
+<section class="badges" aria-labelledby="badges-title">
+  <div class="container badges__inner">
+    <h2 id="badges-title" class="badges__title">Find Us Online</h2>
+    <div class="badges__list">
+      <a href="https://www.dentistsranked.com/dentists/asheville-nc" target="_blank" rel="noopener">
+        <img src="https://www.dentistsranked.com/dentists-ranked-listed-badge.svg" alt="Listed on DentistsRanked" width="240" height="80" loading="lazy" style="border:0;max-width:100%;height:auto" />
+      </a>
+    </div>
+  </div>
+</section>"""
 page("index.html", "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
      "Family dentist in Asheville, NC. Dr. Zachary Holcombe offers cleanings, crowns, cosmetic and emergency dentistry and children’s care. New patients welcome.",
      home, priority="1.0", webpage_extra={"about": {"@id": DENTIST_ID}})

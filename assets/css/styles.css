@@ -528,3 +528,16 @@ p { margin: 0 0 1.1em; }
 .form-status--error { color: #a3261b; background: #fdecea; border-radius: 10px; padding: 12px 14px; }
 .request-form [aria-invalid="true"] { border-color: #a3261b; }
 .request-form .btn[disabled] { opacity: .65; cursor: wait; transform: none; }
+
+/* ---------- Directory / listing badges (home page, above footer) ---------- */
+.badges { border-top: 1px solid #e2e9ec; background: var(--white); padding: 40px 0 48px; }
+.badges__inner { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.badges__title {
+  margin: 0; font-family: var(--sans); font-size: .8rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.badges__list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 28px; }
+.badges__list a { display: inline-block; border-radius: 12px; transition: transform .15s ease, box-shadow .15s ease; }
+.badges__list a:hover, .badges__list a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); }
+.badges__list img { display: block; width: 240px; }
+@media (max-width: 860px) { .badges { padding: 32px 0 40px; } .badges__list img { width: 200px; } }
