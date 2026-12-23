@@ -21,8 +21,18 @@ def h3_list(items):
     return "".join(f"<h3>{t}</h3><p>{p}</p>" for t, p in items)
 
 
-def bullets(items):
-    return '<ul class="checklist">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+def bullets(items, single=False):
+    cls = "checklist checklist--single" if single else "checklist"
+    return f'<ul class="{cls}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def table(headers, rows):
+    head = "".join(f"<th>{h}</th>" for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return (
+        '<div class="svc-table-wrap"><table class="svc-table">'
+        f"<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
 
 
 SERVICE_CONTENT = {
@@ -438,54 +448,84 @@ SERVICE_CONTENT.update({
 
     # ------------------------------------------------------------------
     "emergency-dentistry": dict(
-        h1="Emergency Dentist in Asheville, NC",
-        title="Emergency Dentist in Asheville, NC | Dr. Zachary Holcombe",
-        meta="Toothache, broken tooth or lost crown? Call Dr. Zachary Holcombe in Asheville, NC at 828-684-3839. We’ll see you as quickly as possible.",
+        h1="Where Can I Get a Same-Day Emergency Dental Appointment in Asheville?",
+        title="Same-Day Emergency Dentist in Asheville, NC | Dr. Holcombe",
+        meta="Dental emergency in Asheville? Call Dr. Holcombe at 828-684-3839 or use the form on zacharysholcombe.com for a same-day visit, Mon–Thu 8–5.",
+        hero_lede="Monday–Thursday, 8:00 a.m.–5:00 p.m. Closed Friday–Sunday. No after-hours care.",
+        reviewed_by="Dr. Zachary S. Holcombe, DMD",
+        updated_iso="2026-12-23",
+        updated_text="December 23, 2026",
+        faq_title="Frequently Asked Questions",
         lead=[
-            "A toothache, a broken tooth or a lost crown can’t always wait for your next checkup. If you have a dental emergency, call our office at 828-684-3839 and we’ll do our best to see you as quickly as possible.",
-            "We welcome both current and new patients with urgent dental needs. When you call, let us know what happened and how you’re feeling so we can help you right away.",
+            "<strong>For a same-day emergency dental appointment in Asheville, call Zachary Holcombe, DMD at <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a> as early as you can, Monday–Thursday, 8:00 a.m.–5:00 p.m. The South Asheville office sees new and current patients with urgent problems and has same-day capacity for emergencies.</strong>",
+            "<strong>The office is closed Friday–Sunday and does not offer after-hours care, so if you have swelling that affects breathing or swallowing, bleeding that won't stop, or a serious head or face injury, go to the nearest emergency room or call 911.</strong>",
         ],
         sections=[
-            ("Common Dental Emergencies We Treat", bullets([
-                "Severe or throbbing toothache",
-                "Chipped, cracked or broken tooth",
-                "Knocked-out or loosened tooth",
-                "Lost filling or crown",
-                "Swelling or a painful bump on the gum",
-                "Broken denture",
-                "Injury to the teeth or mouth",
+            ("Dental office or emergency room? A quick guide", table(
+                ["Situation", "Who to call"],
+                [
+                    ("Severe or throbbing toothache", "Dental office (call early in the day)"),
+                    ("Chipped, cracked or broken tooth", "Dental office, right away"),
+                    ("Knocked-out or loosened tooth", "Dental office, immediately: time matters"),
+                    ("Lost filling or crown", "Dental office; keep the crown and bring it"),
+                    ("Broken denture", "Dental office"),
+                    ("Swelling or a painful bump on the gum", "Dental office as soon as possible (can signal infection)"),
+                    ("Swelling that affects breathing or swallowing", "ER or 911"),
+                    ("Bleeding that won't stop, possible broken jaw, serious head or face injury", "ER or 911"),
+                    ("Severe swelling or fever while the office is closed", "Emergency medical care"),
+                ],
+            )),
+            ("Where the office is and how to reach it", bullets([
+                f"<strong>Practice:</strong> Zachary Holcombe D.M.D. General Dentistry, 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803 (South Asheville; a short drive from Skyland, Arden, Fletcher and Biltmore Forest). <a href=\"contact.html#visit\">Get directions</a>.",
+                "<strong>Phone and form:</strong> <a href=\"tel:+18286843839\">828-684-3839</a>, or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a>. For urgent needs, calling is the fastest way to reach the team; an online request is not confirmed until the office gets back to you.",
+                "<strong>Hours:</strong> Monday–Thursday 8:00 a.m.–5:00 p.m. Closed Friday, Saturday and Sunday. No after-hours care.",
+                f"<strong>Dentist:</strong> <a href=\"about.html#dr-holcombe\">Dr. Zachary S. Holcombe, DMD</a> (East Carolina University dental degree; undergraduate studies at NC State); leads this small family-owned practice since 2018, and patients see the same dentist every visit.",
+            ], single=True)),
+            ("What to do until you are seen (from the practice's emergency page)", h3_list([
+                ("Toothache", "Rinse with warm water, gently floss to remove anything caught between the teeth, and use a cold compress on the outside of the cheek. Don't put aspirin directly on the gums."),
+                ("Chipped or broken tooth", "Save any pieces, rinse with warm water, apply a cold compress, and call right away."),
+                ("Knocked-out tooth", "Pick it up by the crown, not the root; rinse briefly if dirty without scrubbing; try to place it back in the socket, or keep it in milk. Call immediately."),
+                ("Lost filling or crown", "Keep the crown and bring it. Avoid chewing on that side."),
             ])),
-            ("What to Do Until You Can See Us", h3_list([
-                ("Toothache", "Rinse with warm water and gently floss to remove anything caught between your teeth. A cold compress on the outside of your cheek can ease discomfort. Don’t put aspirin directly on your gums."),
-                ("Chipped or Broken Tooth", "Save any pieces, rinse your mouth with warm water and apply a cold compress to reduce swelling. Call us right away."),
-                ("Knocked-Out Tooth", "Pick the tooth up by the crown (the part you chew with), not the root. If it’s dirty, rinse it briefly without scrubbing. If you can, gently place it back in its socket; otherwise keep it in milk. Call us immediately — the sooner it’s treated, the better the chance of saving it."),
-                ("Lost Filling or Crown", "Keep the crown if you have it and bring it with you. Avoid chewing on that side until we can see you."),
-                ("Swelling or Infection", f"Swelling can be a sign of an infection that needs prompt treatment, often with a {link('root-canals', 'root canal')} or an {link('oral-surgery', 'extraction')}. Call us as soon as possible."),
-            ])),
-            ("When to Go to the Emergency Room",
-             "<p>Go to the nearest emergency room or call 911 if you have swelling that affects your breathing or swallowing, bleeding that won’t stop, a possible broken jaw, or a serious injury to your head or face. If our office is closed and you have severe swelling or a fever, don’t wait — seek emergency medical care.</p>"),
-            ("Preventing Dental Emergencies", bullets([
-                f"Keep up with {link('preventive-care', 'regular checkups')} so small problems are found before they become painful.",
-                f"Wear a mouthguard for sports, and ask about a {link('tmj-night-guards', 'night guard')} if you grind your teeth.",
-                "Don’t chew ice, hard candy or pens, or use your teeth to open packages.",
-                f"Fix cracked teeth and worn fillings early — a {link('crowns-bridges', 'crown')} can protect a weak tooth before it breaks.",
-            ])),
-        ],
-        steps_title="What Happens When You Call",
-        steps=[
-            ("Call us", "Call 828-684-3839 and tell us what happened."),
-            ("Get advice", "We’ll let you know what to do right away and when we can see you."),
-            ("Exam &amp; X-rays", "Dr. Holcombe finds the cause of the problem."),
-            ("Relief", "We relieve your pain and treat the problem, or stabilize it and plan the next step."),
+            ("What to check when choosing an emergency dentist", bullets([
+                "<strong>Do they accept new patients with urgent needs?</strong> This office says yes.",
+                "<strong>Do they offer same-day emergency visits?</strong> This office has same-day capacity for emergencies during its open hours.",
+                "<strong>Do they tell you their hours for emergencies?</strong> Here: Mon–Thu, 8–5; closed Fri–Sun.",
+                "<strong>Do they tell you what to do right now?</strong> This office gives advice on the phone and says when it can see you.",
+                "<strong>Do they explain costs up front?</strong> Ask about the exam fee, insurance and financing before you come in (see FAQs).",
+                "Red flag: any office that cannot tell you its after-hours plan. Know the nearest ER before you need it.",
+            ], single=True)),
+            ("Sources",
+             "<ul class=\"checklist checklist--single\">"
+             "<li><a href=\"emergency-dentistry.html\">Zachary Holcombe D.M.D. General Dentistry, “Emergency Dentist in Asheville, NC”</a></li>"
+             "<li>Same practice, <a href=\"faq.html\">FAQ</a></li>"
+             "<li>Same practice, <a href=\"new-patients.html\">New Patients</a> (exam fee, insurance, financing)</li>"
+             "<li>Same practice, <a href=\"contact.html\">Contact and hours</a></li>"
+             "<li>Same practice, <a href=\"oral-surgery.html\">Tooth Extractions &amp; Oral Surgery</a></li>"
+             "<li>Same practice, <a href=\"dentures.html\">Dentures</a></li>"
+             "</ul>"),
         ],
         faqs=[
-            ("Do you see emergency patients who aren’t current patients?", "Yes. New patients with urgent dental problems are welcome. Call our office and we’ll do our best to see you as quickly as possible."),
-            ("What are your hours for emergencies?", "Our office is open Monday through Thursday, 8:00am to 5:00pm. Call as early in the day as you can. If we’re closed and you have severe swelling, trouble breathing or swallowing, or uncontrolled bleeding, go to the nearest emergency room."),
-            ("Is a toothache an emergency?", "A toothache that is severe, lasts more than a day or two, or comes with swelling or fever should be checked as soon as possible. It can be a sign of infection."),
-            ("What should I do with a knocked-out tooth?", "Handle it by the crown, not the root, rinse it briefly if it’s dirty, and try to place it back in the socket or keep it in milk. Call us right away — time matters."),
-            ("My crown came off. Is that an emergency?", f"It’s not usually dangerous, but the tooth underneath can be sensitive and may break. Keep the crown and call us so we can recement or replace it. Learn more about {link('crowns-bridges', 'crowns')}."),
+            ("Do you see emergency patients who aren't current patients?",
+             "Yes. The practice welcomes new patients with urgent dental problems. Call <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a>, tell the team what happened and how you feel, and they will do their best to see you the same day."),
+            ("Can I get a same-day emergency appointment?",
+             "Yes. The office has same-day capacity for dental emergencies during its open hours, Monday–Thursday, 8:00 a.m.–5:00 p.m. Call as early in the day as you can."),
+            ("Are there any weekend dentists in Asheville?",
+             "Not at this office: it is open Monday–Thursday, 8:00 a.m.–5:00 p.m., closed Friday–Sunday, and does not offer after-hours care. If you have a dental emergency on a Friday, weekend or evening, call the office on the next business day, and for severe swelling, trouble breathing or swallowing, or uncontrolled bleeding, go to the nearest emergency room or call 911."),
+            ("Can I use my dental insurance, or is this dentist out of network?",
+             "The practice is an out-of-network provider for every insurance plan, files all dental insurance claims for you, and will review your plan information to help you understand coverage. Many patients with dental benefits still choose to see the practice."),
+            ("How much does an emergency visit cost without insurance?",
+             "The site lists a $225 comprehensive exam for new adult patients, and says financing is available through CareCredit and Cherry. Emergency treatment costs vary by what the problem needs, so ask the office about fees when you call."),
+            ("Can I get an emergency tooth extraction?",
+             f"The practice offers {link('oral-surgery', 'tooth extractions')}, including surgical root-tip extractions, and says it will try to save a natural tooth first (for example with a {link('root-canals', 'root canal')} and {link('crowns-bridges', 'crown')}). Dr. Holcombe will evaluate and say whether a problem can be handled in the office or needs a referral to an oral surgeon. Extraction fees vary, so ask the office for an estimate."),
+            ("Is a toothache an emergency?",
+             "A toothache that is severe, lasts more than a day or two, or comes with swelling or fever should be checked as soon as possible, because it can signal infection. Call the office early in the day."),
+            ("Is a lost crown an emergency?",
+             "Not usually dangerous, but the tooth underneath can be sensitive and may break. Keep the crown and call so the office can recement or replace it."),
+            ("What kinds of dentures do you offer?",
+             f"The practice offers complete and partial {link('dentures', 'dentures')}, snap-in (implant-retained) dentures, and treats broken dentures as an emergency. Ask Dr. Holcombe which option fits you."),
         ],
-        related=["root-canals", "oral-surgery", "crowns-bridges"],
+        related=["oral-surgery", "root-canals", "dentures"],
         procedure=dict(type="TherapeuticProcedure", body="Teeth and mouth",
                        how="Urgent evaluation with an exam and X-rays, followed by treatment to relieve pain and address the cause, such as recementing a crown, repairing a broken tooth, root canal treatment or extraction."),
     ),

@@ -173,7 +173,7 @@ WEBSITE = {
 # Google "Preferred sources" button library; only loaded on pages that show the button.
 PREFERRED_SOURCE_SCRIPT = '<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>\n'
 
-SITEMAP = []  # (filename, priority) of every indexable page, filled by page()
+SITEMAP = []  # (filename, priority, lastmod) of every indexable page, filled by page()
 
 
 def asset_version(path):
@@ -416,9 +416,10 @@ def footer():
 
 
 def page(filename, title, description, body, crumbs=(), page_type="WebPage", nodes=(), webpage_extra=None,
-         priority="0.7", noindex=False):
+         priority="0.7", noindex=False, updated_iso=None):
     """Write one page. crumbs: (name, filename) pairs after Home, used for BreadcrumbList schema."""
     url = abs_url(filename)
+    lastmod = updated_iso or UPDATED_ISO
     webpage = {
         "@type": page_type,
         "@id": f"{url}#webpage",
@@ -428,7 +429,7 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
         "isPartOf": {"@id": WEBSITE_ID},
         "publisher": {"@id": DENTIST_ID},
         "inLanguage": "en-US",
-        "dateModified": UPDATED_ISO,
+        "dateModified": lastmod,
     }
     graph = [DENTIST, DOCTOR, WEBSITE, webpage]
     if crumbs:
@@ -449,7 +450,7 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
     if noindex:
         seo = '<meta name="robots" content="noindex, follow">'
     else:
-        SITEMAP.append((filename, priority))
+        SITEMAP.append((filename, priority, lastmod))
         seo = f"""<link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -825,19 +826,35 @@ def service_page(slug, name, img, summary):
     c = SERVICE_CONTENT[slug]
     url = abs_url(f"{slug}.html")
     lead = "".join(f'<p{" class=\"lead\"" if i == 0 else ""}>{t}</p>' for i, t in enumerate(c["lead"]))
-    steps = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in c["steps"])
-    steps_html = f"""<section class="svc-sec"><h2>{c["steps_title"]}</h2><ol class="timeline">{steps}</ol></section>"""
     secs = [f'<section class="svc-sec"><h2>{h}</h2>{body}</section>' for h, body in c["sections"]]
     # The numbered "what to expect" list reads best just before the final (aftercare) section.
-    secs.insert(len(secs) - 1, steps_html)
+    if c.get("steps"):
+        steps = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in c["steps"])
+        steps_html = f"""<section class="svc-sec"><h2>{c["steps_title"]}</h2><ol class="timeline">{steps}</ol></section>"""
+        secs.insert(len(secs) - 1, steps_html)
     faqs = "".join(
         f'<details class="faq"><summary><h3>{q}</h3></summary><div class="faq__a"><p>{a}</p></div></details>'
         for q, a in c["faqs"])
+    hero_lede = c.get("hero_lede", summary)
+    faq_title = c.get("faq_title", f"{name}: Frequently Asked Questions")
+    updated_text = c.get("updated_text", UPDATED_TEXT)
+    reviewed_by = c.get("reviewed_by")
+    if reviewed_by:
+        page_meta = (
+            f'Last updated {updated_text}. Medically reviewed by '
+            f'<a href="about.html#dr-holcombe">{reviewed_by}</a>. '
+            "This page is for general information and doesn’t replace an exam — call us to discuss your specific needs."
+        )
+    else:
+        page_meta = (
+            f"Last updated {updated_text}. This page is for general information and doesn’t replace an exam — "
+            "call us to discuss your specific needs."
+        )
     content = f"""<section class="page-hero">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / <span aria-current="page">{name}</span></nav>
     <h1>{c["h1"]}</h1>
-    <p>{summary}</p>
+    <p>{hero_lede}</p>
   </div>
 </section>
 
@@ -850,11 +867,11 @@ def service_page(slug, name, img, summary):
       {"".join(secs)}
       {doctor_box(name)}
       <section class="svc-sec" aria-labelledby="faq-title">
-        <h2 id="faq-title">{name}: Frequently Asked Questions</h2>
+        <h2 id="faq-title">{faq_title}</h2>
         {faqs}
       </section>
       {related_block(c["related"])}
-      <p class="page-meta">Last updated {UPDATED_TEXT}. This page is for general information and doesn’t replace an exam — call us to discuss your specific needs.</p>
+      <p class="page-meta">{page_meta}</p>
     </article>
     {service_aside(slug)}
   </div>
@@ -894,16 +911,20 @@ def service_page(slug, name, img, summary):
             ],
         },
     ]
+    webpage_extra = {
+        "about": {"@id": f"{url}#procedure"},
+        "mainEntity": {"@id": f"{url}#service"},
+        "specialty": "https://schema.org/Dentistry",
+        "audience": "https://schema.org/Patient",
+        **({"primaryImageOfPage": f"{SITE}/assets/img/{img}"} if img else {}),
+    }
+    if c.get("reviewed_by"):
+        webpage_extra["reviewedBy"] = {"@id": DOCTOR_ID}
+        webpage_extra["lastReviewed"] = c.get("updated_iso", UPDATED_ISO)
     page(f"{slug}.html", c["title"], c["meta"], content,
          crumbs=[("Services", "services.html"), (name, f"{slug}.html")],
          page_type="MedicalWebPage", nodes=nodes, priority="0.9",
-         webpage_extra={
-             "about": {"@id": f"{url}#procedure"},
-             "mainEntity": {"@id": f"{url}#service"},
-             "specialty": "https://schema.org/Dentistry",
-             "audience": "https://schema.org/Patient",
-             **({"primaryImageOfPage": f"{SITE}/assets/img/{img}"} if img else {}),
-         })
+         webpage_extra=webpage_extra, updated_iso=c.get("updated_iso"))
 
 
 for slug, name, img, summary in SERVICES:
@@ -1147,10 +1168,10 @@ def page_images(filename):
 
 
 urls = "".join(
-    f"  <url>\n    <loc>{abs_url(f)}</loc>\n    <lastmod>{UPDATED_ISO}</lastmod>\n    <priority>{prio}</priority>\n"
+    f"  <url>\n    <loc>{abs_url(f)}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <priority>{prio}</priority>\n"
     + "".join(f"    <image:image><image:loc>{SITE}/{img}</image:loc></image:image>\n" for img in page_images(f))
     + "  </url>\n"
-    for f, prio in SITEMAP)
+    for f, prio, lastmod in SITEMAP)
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     f' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n',
@@ -1160,7 +1181,32 @@ urls = "".join(
 # ---------------- llms.txt / llms-full.txt (https://llmstxt.org) ----------------
 def md(fragment):
     """Very small HTML -> Markdown conversion for our own generated content."""
-    t = re.sub(r'<a href="([^":]+\.html)">(.*?)</a>', lambda m: f"[{m.group(2)}]({abs_url(m.group(1))})", fragment)
+    t = fragment
+
+    def table_md(match):
+        rows = re.findall(r"<tr>(.*?)</tr>", match.group(0), flags=re.S)
+        parsed = []
+        for row in rows:
+            cells = [htmllib.unescape(re.sub(r"<[^>]+>", "", cell)).strip()
+                     for cell in re.findall(r"<t[hd]>(.*?)</t[hd]>", row, flags=re.S)]
+            parsed.append(cells)
+        if not parsed:
+            return ""
+        width = max(len(r) for r in parsed)
+        lines = ["| " + " | ".join(r + [""] * (width - len(r))) + " |" for r in parsed]
+        lines.insert(1, "| " + " | ".join("---" for _ in range(width)) + " |")
+        return "\n\n" + "\n".join(lines) + "\n\n"
+
+    t = re.sub(r"<table\b[^>]*>.*?</table>", table_md, t, flags=re.S)
+    t = re.sub(r'<a href="(https://[^"]+)">(.*?)</a>', lambda m: f"[{m.group(2)}]({m.group(1)})", t)
+    t = re.sub(r'<a href="(tel:[^"]+)">(.*?)</a>', r"\2", t)
+    def rel_link(match):
+        href, text = match.group(1), match.group(2)
+        path, _, frag = href.partition("#")
+        url = abs_url(path) + (f"#{frag}" if frag else "")
+        return f"[{text}]({url})"
+
+    t = re.sub(r'<a href="([^":]+\.html(?:#[^"]*)?)">(.*?)</a>', rel_link, t)
     t = re.sub(r"<h3>(.*?)</h3>", r"\n#### \1\n", t)
     t = re.sub(r"<li>(.*?)</li>", r"- \1\n", t)
     t = re.sub(r"</p>", "\n\n", t)
@@ -1212,12 +1258,17 @@ svc_lines = "\n".join(f"- [{plain(name)}]({abs_url(slug + '.html')}): {summary}"
 full = [f"# {PRACTICE} — Full Service Information\n\n{FACTS}\n"]
 for slug, name, _, summary in SERVICES:
     c = SERVICE_CONTENT[slug]
-    parts = [f"## {plain(c['h1'])}\n\nURL: {abs_url(slug + '.html')}\n\n{summary}\n"]
+    parts = [f"## {plain(c['h1'])}\n\nURL: {abs_url(slug + '.html')}\n\n{c.get('hero_lede', summary)}\n"]
     parts += [md(f"<p>{t}</p>") for t in c["lead"]]
     for h, body in c["sections"]:
         parts.append(f"### {plain(h)}\n\n{md(body)}")
-    parts.append(f"### {plain(c['steps_title'])}\n\n" + "\n".join(
-        f"{i}. **{plain(t)}** — {md(d)}" for i, (t, d) in enumerate(c["steps"], 1)))
+    if c.get("steps"):
+        parts.append(f"### {plain(c['steps_title'])}\n\n" + "\n".join(
+            f"{i}. **{plain(t)}** — {md(d)}" for i, (t, d) in enumerate(c["steps"], 1)))
+    if c.get("reviewed_by"):
+        parts.append(
+            f"*Medically reviewed by {c['reviewed_by']}. Last updated {c.get('updated_text', UPDATED_TEXT)}.*"
+        )
     parts.append("### Frequently Asked Questions\n\n" + "\n\n".join(f"**{plain(q)}**\n{md(a)}" for q, a in c["faqs"]))
     full.append("\n\n".join(parts))
 full.append("## Frequently Asked Questions (General)\n\nURL: " + abs_url("faq.html") + "\n\n" + "\n\n".join(
