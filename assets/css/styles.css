@@ -294,6 +294,8 @@ p { margin: 0 0 1.1em; }
 .breadcrumb a:hover { text-decoration: underline; }
 
 .svc-layout { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: start; }
+.svc-main { min-width: 0; }
+.svc-main a { overflow-wrap: anywhere; }
 /* source photos are small (300–600px wide), so keep them modest and wrap text around them */
 .svc-main__img { float: right; width: 340px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); margin: 6px 0 24px 36px; }
 .svc-main .btn-row { clear: both; }
@@ -302,6 +304,11 @@ p { margin: 0 0 1.1em; }
 .svc-main .lead { font-size: 1.12rem; color: var(--ink); }
 .svc-cta { margin: 8px 0 8px; }
 .svc-sec { clear: both; padding-top: 48px; }
+.svc-table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 1.1em; }
+.svc-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.svc-table th, .svc-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #dbe4e8; vertical-align: top; }
+.svc-table th { background: var(--mist); color: var(--ink); font-weight: 700; }
+.svc-table tbody tr:last-child td { border-bottom: 0; }
 .page-meta { margin-top: 40px; padding-top: 18px; border-top: 1px solid #e2e9ec; font-size: .85rem; color: var(--muted); }
 
 /* numbered "what to expect" steps */
