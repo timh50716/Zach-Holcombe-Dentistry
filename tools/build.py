@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from service_content import SERVICE_CONTENT  # noqa: E402
+from blog_content import ARTICLES  # noqa: E402
 
 OUT = Path(sys.argv[1])
 
@@ -255,7 +256,11 @@ def hours_list():
 
 
 def nav_link(href, label, page):
-    active = href == page or (href == "services.html" and page in SERVICE_PAGES)
+    active = (
+        href == page
+        or (href == "services.html" and page in SERVICE_PAGES)
+        or (href == "blog.html" and (page == "blog.html" or page.startswith("blog/")))
+    )
     cur = ' aria-current="page"' if active else ""
     return f'<a href="{page_href(href)}"{cur}>{label}</a>'
 
@@ -274,7 +279,7 @@ def header(page):
 </div>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="/"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
+    <a class="logo" href="/"><img src="/assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__list">
@@ -290,6 +295,7 @@ def header(page):
           <ul class="sub sub--wide">{svc}</ul>
         </li>
         <li>{nav_link("new-patients.html", "New Patients", page)}</li>
+        <li>{nav_link("blog.html", "Blog", page)}</li>
         <li>{nav_link("contact.html", "Contact", page)}</li>
       </ul>
       <a class="btn" href="{REQUEST}">Request an Appointment</a>
@@ -415,7 +421,7 @@ ANALYTICS_JS = r"""<script>
 def footer():
     return f"""<footer class="site-footer">
   <div class="container">
-    <a class="footer-logo" href="/"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
+    <a class="footer-logo" href="/"><img src="/assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
     <p>{ADDR1}, {ADDR2} &nbsp;|&nbsp; <a href="{TEL}" style="color:#fff">{PHONE}</a> &nbsp;|&nbsp; <a href="mailto:{EMAIL}" style="color:#fff">{EMAIL}</a></p>
     <ul class="footer-links">
       <li><a href="/">Home</a></li>
@@ -424,9 +430,11 @@ def footer():
       <li><a href="/new-patients.html">New Patients</a></li>
       <li><a href="/new-patients.html#insurance">Insurance &amp; Financing</a></li>
       <li><a href="/faq.html">FAQs</a></li>
+      <li><a href="/blog.html">Blog</a></li>
       <li><a href="/contact.html">Request an Appointment</a></li>
       <li><a href="/privacy-policy.html">Privacy Policy</a></li>
       <li><a href="/terms-and-conditions.html">Terms &amp; Conditions</a></li>
+      <li><a href="/entitymap.html">Entity Map</a></li>
       <li><a href="{FB}" target="_blank" rel="noopener">Facebook</a></li>
     </ul>
     <ul class="footer-links footer-links--services" aria-label="Dental services">{"".join(f'<li><a href="/{slug}.html">{name}</a></li>' for slug, name, _, _ in SERVICES)}</ul>
@@ -439,15 +447,16 @@ def footer():
   <a href="{REQUEST}">{ICON_CAL}Request</a>
   <a href="{MAPS}" target="_blank" rel="noopener">{ICON_PIN}Find Us</a>
 </nav>
-<script src="assets/js/main.js?v={asset_version('assets/js/main.js')}"></script>
+<script src="/assets/js/main.js?v={asset_version('assets/js/main.js')}"></script>
 {ANALYTICS_JS}"""
 
 
 def page(filename, title, description, body, crumbs=(), page_type="WebPage", nodes=(), webpage_extra=None,
-         priority="0.7", noindex=False, updated_iso=None):
+         priority="0.7", noindex=False, updated_iso=None, og_type="website", extra_head=""):
     """Write one page. crumbs: (name, filename) pairs after Home, used for BreadcrumbList schema."""
     url = abs_url(filename)
     lastmod = updated_iso or UPDATED_ISO
+    (OUT / filename).parent.mkdir(parents=True, exist_ok=True)
     webpage = {
         "@type": page_type,
         "@id": f"{url}#webpage",
@@ -481,7 +490,7 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
         SITEMAP.append((filename, priority, lastmod))
         seo = f"""<link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{PRACTICE}">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{t}">
@@ -510,14 +519,15 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
 <meta name="description" content="{d}">
 {seo}
 <meta name="theme-color" content="#0f2e40">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-{'<link rel="preload" as="image" href="assets/video/hero-poster.jpg">' if filename == "index.html" else ""}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+{'<link rel="preload" as="image" href="/assets/video/hero-poster.jpg">' if filename == "index.html" else ""}
+{extra_head}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Vollkorn:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v={asset_version('assets/css/styles.css')}">
+<link rel="stylesheet" href="/assets/css/styles.css?v={asset_version('assets/css/styles.css')}">
 {PREFERRED_SOURCE_SCRIPT if "google-add-preferred-source-btn" in body else ""}<script type="application/ld+json">
 {ld}
 </script>
@@ -682,6 +692,15 @@ home = f"""<section class="hero">
 </section>
 
 <section class="section">
+  <div class="container">
+    <h2 class="center">From Our Blog</h2>
+    <p class="section__intro">Patient guides on gum treatment, implant dentures and dental crowns from our Asheville office.</p>
+    <div class="cards cards--blog">{"".join(f'<div class="card"><div class="card__head">{a["h1"].split(":")[0]}</div><p>{a["card"]}</p><a class="btn" href="/blog/{a["slug"]}.html">Read the article</a></div>' for a in ARTICLES)}</div>
+    <p class="center faq-more"><a class="btn" href="/blog.html">See all articles</a></p>
+  </div>
+</section>
+
+<section class="section">
   <div class="container split split--reverse">
     <div class="split__media"><img src="assets/img/diagnostic.jpg" alt="Dental hygienist providing a professional cleaning" loading="lazy" width="600" height="400"></div>
     <div>
@@ -719,6 +738,7 @@ home = f"""<section class="hero">
 page("index.html", "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
      "Family dentist in Asheville, NC. Dr. Zachary Holcombe offers cleanings, crowns, cosmetic and emergency dentistry and children’s care. New patients welcome.",
      home, priority="1.0", webpage_extra={"about": {"@id": DENTIST_ID}},
+     extra_head='<link rel="alternate" type="application/json" href="https://zacharysholcombe.com/entitymap.json" title="Entity Map">\n',
      nodes=[{
          "@type": "FAQPage",
          "@id": f"{SITE}/#faq",
@@ -770,7 +790,7 @@ about = f"""<section class="page-hero">
     <div>
       <h2>Our Practice</h2>
       <p>We believe great dental care starts with getting to know our patients. Our practice is focused on providing personalized, comfortable care for the whole family in a welcoming environment. We take the time to listen, answer questions and build lasting relationships with our patients while helping them maintain healthy, confident smiles for years to come.</p>
-      <p>Dr. Holcombe took ownership of the practice in 2018, continuing the legacy of care built by Dr. Glenn Miller. As a small, family-owned practice, you’ll see the same dentist every visit. Our office provides everything from <a href="preventive-care.html">checkups and cleanings</a> and <a href="cosmetic-dentistry.html">cosmetic dentistry</a> to <a href="crowns-bridges.html">crowns and bridges</a>, <a href="dental-implants.html">implant restorations</a>, <a href="dentures.html">dentures</a>, <a href="root-canals.html">root canals</a>, <a href="childrens-dentistry.html">children’s dentistry</a> and <a href="emergency-dentistry.html">emergency care</a>.</p>
+      <p>Dr. Holcombe took ownership of the practice in 2018, continuing the legacy of care built by Dr. Glenn Miller. As a small, family-owned practice, you’ll see the same dentist every visit. Our office provides everything from <a href="preventive-care.html">checkups and cleanings</a> and <a href="cosmetic-dentistry.html">cosmetic dentistry</a> to <a href="crowns-bridges.html">crowns and bridges</a>, <a href="dental-implants.html">implant restorations</a>, <a href="dentures.html">dentures</a>, <a href="root-canals.html">root canals</a>, <a href="oral-surgery.html">tooth extractions</a>, <a href="periodontics.html">gum disease treatment</a>, <a href="tmj-night-guards.html">TMJ treatment and night guards</a>, <a href="childrens-dentistry.html">children’s dentistry</a> and <a href="emergency-dentistry.html">emergency care</a>. Patient guides are on our <a href="blog.html">blog</a>.</p>
       <a class="btn" href="{REQUEST}">Request an Appointment</a>
     </div>
   </div>
@@ -847,6 +867,16 @@ def doctor_box(name):
 </section>"""
 
 
+RELATED_READING = {
+    "periodontics": ["scaling-and-root-planing-asheville"],
+    "preventive-care": ["scaling-and-root-planing-asheville"],
+    "dental-implants": ["hybrid-implant-dentures-asheville"],
+    "dentures": ["hybrid-implant-dentures-asheville"],
+    "crowns-bridges": ["dental-crowns-asheville"],
+}
+ARTICLE_BY_SLUG = {a["slug"]: a for a in ARTICLES}
+
+
 def related_block(slugs):
     cards = "".join(
         f'<a class="related__card" href="{s}.html"><strong>{SERVICE_BY_SLUG[s][0]}</strong><span>{SERVICE_BY_SLUG[s][2]}</span></a>'
@@ -855,6 +885,20 @@ def related_block(slugs):
   <h2 id="related-title">Related Services</h2>
   <div class="related">{cards}</div>
   <p><a href="services.html">See all dental services &rarr;</a></p>
+</section>"""
+
+
+def related_reading_block(slug):
+    articles = [ARTICLE_BY_SLUG[s] for s in RELATED_READING.get(slug, [])]
+    if not articles:
+        return ""
+    cards = "".join(
+        f'<a class="related__card" href="/blog/{a["slug"]}.html"><strong>{a["h1"].split(":")[0]}</strong><span>{a["card"]}</span></a>'
+        for a in articles)
+    return f"""<section class="svc-sec" aria-labelledby="reading-title">
+  <h2 id="reading-title">Related Reading</h2>
+  <div class="related">{cards}</div>
+  <p><a href="/blog.html">See all articles &rarr;</a></p>
 </section>"""
 
 
@@ -907,6 +951,7 @@ def service_page(slug, name, img, summary):
         {faqs}
       </section>
       {related_block(c["related"])}
+      {related_reading_block(slug)}
       <p class="page-meta">{page_meta}</p>
     </article>
     {service_aside(slug)}
@@ -982,7 +1027,7 @@ services = f"""<section class="page-hero">
 <section class="section section--mist">
   <div class="container">
     <h2 class="center">Our Services &amp; Procedures</h2>
-    <p class="section__intro">From routine checkups and children’s dentistry to crowns, implant restorations and emergency care, Dr. Holcombe and our team care for patients of all ages.</p>
+    <p class="section__intro">From routine checkups and children’s dentistry to crowns, implant restorations and emergency care, Dr. Holcombe and our team care for patients of all ages. For longer patient guides, visit our <a href="/blog.html">blog</a>.</p>
     <div class="svc-grid">{svc_cards}</div>
   </div>
 </section>
@@ -1011,7 +1056,7 @@ new_patients = f"""<section class="page-hero">
 <section class="section">
   <div class="container">
     <h2 class="center">Your First Visit</h2>
-    <p class="section__intro">Your first visit includes a comprehensive <a href="preventive-care.html">exam and X-rays</a>. We’ll get to know you, review your health history and answer your questions. Explore all of our <a href="services.html">dental services</a>.</p>
+    <p class="section__intro">Your first visit includes a comprehensive <a href="preventive-care.html">exam and X-rays</a>. We’ll get to know you, review your health history and answer your questions. Explore all of our <a href="services.html">dental services</a> or read patient guides on our <a href="blog.html">blog</a>.</p>
     <div class="special">
       <p class="special__label">New Patient Special</p>
       <p class="special__price">$225</p>
@@ -1079,6 +1124,7 @@ contact = f"""<section class="page-hero">
       <div class="card"><div class="card__head">Email</div><p>For general questions. For urgent needs, please call.</p><a class="btn" href="mailto:{EMAIL}">Email Us</a></div>
       <div class="card"><div class="card__head">Visit</div><p>{ADDR1}<br>{ADDR2}</p><a class="btn" href="{MAPS}" target="_blank" rel="noopener">Get Directions</a></div>
     </div>
+    <p class="center" style="margin-top:28px">New patients can start with our <a href="/new-patients.html">first-visit information</a>. Patient guides are on our <a href="/blog.html">blog</a>.</p>
   </div>
 </section>
 
@@ -1130,7 +1176,7 @@ faq_page = f"""<section class="page-hero">
 <section class="section">
   <div class="container faq-wrap">
     {"".join(f'<h2 class="faq-group">{title}</h2>' + faq_items([GENERAL_FAQS[i] for i in idx]) for title, idx in FAQ_GROUPS)}
-    <p class="page-meta">Have a question about a specific treatment? Each of our <a href="services.html">service pages</a> has its own FAQ section.</p>
+    <p class="page-meta">Have a question about a specific treatment? Each of our <a href="services.html">service pages</a> has its own FAQ section. You can also read patient guides on our <a href="blog.html">blog</a>.</p>
   </div>
 </section>
 
@@ -1148,6 +1194,109 @@ page("faq.html", "Dental FAQs | Asheville Dentist Dr. Zachary Holcombe",
              for q, a in GENERAL_FAQS
          ],
      }])
+
+# ---------------- Blog ----------------
+blog_cards = "".join(
+    f"""<a class="svc-card" href="/blog/{a['slug']}.html">
+  {f'<img src="/assets/img/{a["image"]}" alt="{a["h1"]}" loading="lazy" width="600" height="400">' if a.get("image") else f'<div class="svc-card__art">{MARK}</div>'}
+  <div class="svc-card__body"><h3>{a["h1"].split(":")[0]}</h3><p>{a["card"]}</p><span class="svc-card__more">Read the article &rarr;</span></div>
+</a>""" for a in ARTICLES)
+
+blog_index = f"""<section class="page-hero">
+  <div class="container">
+    {crumb(("Blog", None))}
+    <h1>Dental Blog</h1>
+    <p>Patient guides from Zachary Holcombe D.M.D. General Dentistry in Asheville, NC.</p>
+  </div>
+</section>
+<section class="section section--mist">
+  <div class="container">
+    <h2 class="center">Asheville Patient Guides</h2>
+    <p class="section__intro">Clear explanations of treatments we provide, written for patients in Asheville and nearby South Asheville communities.</p>
+    <div class="svc-grid">{blog_cards}</div>
+  </div>
+</section>
+{cta_band("Have a Question About Your Care?", "Request an appointment or call the office and we’ll help you decide on the next step.")}"""
+page("blog.html", "Dental Blog | Asheville Patient Guides | Dr. Holcombe",
+     "Patient guides on scaling and root planing, hybrid implant dentures and dental crowns from Dr. Zachary Holcombe in Asheville, NC.",
+     blog_index, crumbs=[("Blog", "blog.html")], page_type="CollectionPage", priority="0.7",
+     webpage_extra={"mainEntity": {
+         "@type": "ItemList",
+         "itemListElement": [
+             {"@type": "ListItem", "position": i, "name": a["h1"], "url": abs_url(f"blog/{a['slug']}.html")}
+             for i, a in enumerate(ARTICLES, 1)
+         ],
+     }})
+
+
+def article_page(article):
+    filename = f"blog/{article['slug']}.html"
+    url = abs_url(filename)
+    faqs = "".join(
+        f'<details class="faq"><summary><h3>{q}</h3></summary><div class="faq__a"><p>{a}</p></div></details>'
+        for q, a in article["faqs"])
+    service_links = " · ".join(f'<a href="/{href}">{label}</a>' for href, label in article["services"])
+    img = article.get("image")
+    body = f"""<section class="page-hero">
+  <div class="container">
+    {crumb(("Blog", "blog.html"), (article["h1"].split(":")[0], None))}
+    <h1>{article["h1"]}</h1>
+    <p>{article["card"]}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <article class="svc-main article">
+      {f'<img class="svc-main__img" src="/assets/img/{img}" alt="{article["h1"]}" width="600" height="400">' if img else ''}
+      <p class="article__meta">Zachary Holcombe D.M.D. General Dentistry · Asheville, NC</p>
+      {article["body"]}
+      <section class="svc-sec" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        {faqs}
+      </section>
+      <section class="svc-sec">
+        <h2>{article["cta_title"]}</h2>
+        <p>{article["cta"]}</p>
+        <p>Related pages: {service_links} · <a href="/contact.html">Contact</a> · <a href="/blog.html">Blog</a></p>
+        <p>Zachary Holcombe D.M.D. General Dentistry · 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803 · 828-684-3839</p>
+        <p class="page-meta"><em>This article is for general information and doesn't replace an exam. Call us to discuss your specific needs.</em></p>
+      </section>
+    </article>
+  </div>
+</section>
+{cta_band("Ready to Schedule a Visit?", "Request an appointment or call 828-684-3839, Monday–Thursday, 8:00am–5:00pm.")}"""
+    page(filename, article["title"], article["meta"], body,
+         crumbs=[("Blog", "blog.html"), (article["h1"].split(":")[0], filename)],
+         page_type="WebPage", priority="0.6", og_type="article",
+         nodes=[
+             {
+                 "@type": "BlogPosting",
+                 "@id": f"{url}#article",
+                 "headline": article["h1"],
+                 "description": article["meta"],
+                 "url": url,
+                 "datePublished": UPDATED_ISO,
+                 "dateModified": UPDATED_ISO,
+                 "author": {"@id": DENTIST_ID},
+                 "publisher": {"@id": DENTIST_ID},
+                 "mainEntityOfPage": {"@id": f"{url}#webpage"},
+                 "inLanguage": "en-US",
+                 **({"image": f"{SITE}/assets/img/{img}"} if img else {}),
+             },
+             {
+                 "@type": "FAQPage",
+                 "@id": f"{url}#faq",
+                 "mainEntity": [
+                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                     for q, a in article["faqs"]
+                 ],
+             },
+         ],
+         webpage_extra={"mainEntity": {"@id": f"{url}#article"}})
+
+
+for article in ARTICLES:
+    article_page(article)
 
 # ---------------- Privacy Policy / Terms ----------------
 privacy = f"""<section class="page-hero">
@@ -1282,10 +1431,11 @@ Sitemap: {SITE}/sitemap.xml
 def page_images(filename):
     """Local images actually shown on a page, for the image sitemap."""
     html = (OUT / filename).read_text(encoding="utf-8")
-    found = re.findall(r'(?:src="|url\()(assets/(?:img|video)/[^")?]+\.(?:jpg|png))', html)
+    found = re.findall(r'(?:src="|url\()/?((?:assets/(?:img|video)/[^")?]+\.(?:jpg|png)))', html)
     return list(dict.fromkeys(found))
 
 
+SITEMAP.append(("entitymap.html", "0.4", UPDATED_ISO))
 urls = "".join(
     f"  <url>\n    <loc>{abs_url(f)}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <priority>{prio}</priority>\n"
     + "".join(f"    <image:image><image:loc>{SITE}/{img}</image:loc></image:image>\n" for img in page_images(f))
@@ -1369,8 +1519,15 @@ svc_lines = "\n".join(f"- [{plain(name)}]({abs_url(slug + '.html')}): {summary}"
 - [Insurance & Financing]({abs_url('new-patients.html')}#insurance): insurance filing and CareCredit / Cherry financing
 - [All Services]({abs_url('services.html')}): overview of every service
 - [FAQs]({abs_url('faq.html')}): new patients, insurance, financing, emergencies, children and scheduling
+- [Blog]({abs_url('blog.html')}): patient guides on gum treatment, hybrid implant dentures and dental crowns
 - [Privacy Policy]({abs_url('privacy-policy.html')}): how this website handles appointment-request and analytics information
 - [Terms & Conditions]({abs_url('terms-and-conditions.html')}): terms for using this website
+- [Entity Map]({SITE}/entitymap.html): human-readable index of the practice, dentist, services and places
+- [Entity Map JSON]({SITE}/entitymap.json): machine-readable Entity Map
+
+## Articles
+
+{chr(10).join(f"- [{a['h1']}]({abs_url('blog/' + a['slug'] + '.html')}): {a['card']}" for a in ARTICLES)}
 
 ## Optional
 
@@ -1395,7 +1552,18 @@ for slug, name, _, summary in SERVICES:
     full.append("\n\n".join(parts))
 full.append("## Frequently Asked Questions (General)\n\nURL: " + abs_url("faq.html") + "\n\n" + "\n\n".join(
     f"**{plain(q)}**\n{md(a)}" for q, a in GENERAL_FAQS))
+full.append(
+    "## Entity Map\n\n"
+    f"- HTML: {SITE}/entitymap.html\n"
+    f"- JSON: {SITE}/entitymap.json\n"
+)
+for article in ARTICLES:
+    faq_md = "\n\n".join(f"**{q}**\n{a}" for q, a in article["faqs"])
+    full.append(
+        f"## {article['h1']}\n\nURL: {abs_url('blog/' + article['slug'] + '.html')}\n\n"
+        f"{md(article['body'])}\n\n### Frequently Asked Questions\n\n{faq_md}"
+    )
 (OUT / "llms-full.txt").write_text("\n\n---\n\n".join(full) + "\n", encoding="utf-8")
 
-print("built", sorted(p.name for p in OUT.glob("*.html")), "+ robots.txt, sitemap.xml, llms.txt, llms-full.txt")
+print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*.html")), "+ robots.txt, sitemap.xml, llms.txt, llms-full.txt")
 

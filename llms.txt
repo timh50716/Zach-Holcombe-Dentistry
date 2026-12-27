@@ -39,8 +39,17 @@
 - [Insurance & Financing](https://zacharysholcombe.com/new-patients.html#insurance): insurance filing and CareCredit / Cherry financing
 - [All Services](https://zacharysholcombe.com/services.html): overview of every service
 - [FAQs](https://zacharysholcombe.com/faq.html): new patients, insurance, financing, emergencies, children and scheduling
+- [Blog](https://zacharysholcombe.com/blog.html): patient guides on gum treatment, hybrid implant dentures and dental crowns
 - [Privacy Policy](https://zacharysholcombe.com/privacy-policy.html): how this website handles appointment-request and analytics information
 - [Terms & Conditions](https://zacharysholcombe.com/terms-and-conditions.html): terms for using this website
+- [Entity Map](https://zacharysholcombe.com/entitymap.html): human-readable index of the practice, dentist, services and places
+- [Entity Map JSON](https://zacharysholcombe.com/entitymap.json): machine-readable Entity Map
+
+## Articles
+
+- [Scaling and Root Planing in Asheville, NC: What a Deep Cleaning Involves](https://zacharysholcombe.com/blog/scaling-and-root-planing-asheville.html): What a deep cleaning involves, why it is recommended, and how to keep your gums healthy afterward.
+- [Hybrid Implant Dentures in Asheville, NC: Fixed Teeth That Stay In](https://zacharysholcombe.com/blog/hybrid-implant-dentures-asheville.html): How a fixed hybrid stays in, and how it compares with snap-in and traditional dentures.
+- [Dental Crowns in Asheville, NC: When You Need One and What to Expect](https://zacharysholcombe.com/blog/dental-crowns-asheville.html): When a crown is recommended, what happens at each visit, and how to care for a temporary or permanent crown.
 
 ## Optional
 

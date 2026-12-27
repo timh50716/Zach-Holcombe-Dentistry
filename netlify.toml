@@ -1751,6 +1751,66 @@
   force = true
 
 [[redirects]]
+  from = "/entitymap"
+  to = "/entitymap.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entitymap/"
+  to = "/entitymap.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/"
+  to = "/blog.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/scaling-and-root-planing-asheville"
+  to = "/blog/scaling-and-root-planing-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/scaling-and-root-planing-asheville/"
+  to = "/blog/scaling-and-root-planing-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/hybrid-implant-dentures-asheville"
+  to = "/blog/hybrid-implant-dentures-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/hybrid-implant-dentures-asheville/"
+  to = "/blog/hybrid-implant-dentures-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/dental-crowns-asheville"
+  to = "/blog/dental-crowns-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/dental-crowns-asheville/"
+  to = "/blog/dental-crowns-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/wp-content/uploads/2017/10/Patient-Information-Form.pdf"
   to = "/assets/forms/patient-information-form.pdf"
   status = 301
@@ -1764,3 +1824,8 @@
   for = "/*.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/entitymap.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
