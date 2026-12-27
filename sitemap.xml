@@ -137,6 +137,34 @@
     <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zacharysholcombe.com/blog.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/periodontics.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/implants.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zacharysholcombe.com/blog/scaling-and-root-planing-asheville.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/periodontics.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zacharysholcombe.com/blog/hybrid-implant-dentures-asheville.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/implants.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zacharysholcombe.com/blog/dental-crowns-asheville.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zacharysholcombe.com/privacy-policy.html</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.3</priority>
@@ -147,5 +175,10 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.3</priority>
     <image:image><image:loc>https://zacharysholcombe.com/assets/img/logo.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zacharysholcombe.com/entitymap.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.4</priority>
   </url>
 </urlset>

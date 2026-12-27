@@ -1,0 +1,533 @@
+{
+  "version": "1.0",
+  "schema": "https://entitymap.org/spec/v1.0",
+  "publisher": {
+    "name": "Zachary Holcombe D.M.D. General Dentistry",
+    "url": "https://zacharysholcombe.com/"
+  },
+  "generated": "2026-12-27T11:10:14Z",
+  "profile": "core",
+  "verificationStatus": "published",
+  "entities": [
+    {
+      "entityId": "e_001",
+      "@type": "Organization",
+      "name": "Zachary Holcombe D.M.D. General Dentistry",
+      "alternateName": "Dental Asheville",
+      "description": "Zachary Holcombe D.M.D. General Dentistry (also called Dental Asheville) is a small, family-owned general dental practice at 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803, on Hendersonville Road in South Asheville. It is led by Dr. Zachary S. Holcombe, DMD, who took ownership in 2018. Phone 828-684-3839. Open Monday–Thursday 8:00am–5:00pm; closed Friday–Sunday.",
+      "url": "https://zacharysholcombe.com/",
+      "sameAs": [
+        "https://www.facebook.com/dentalasheville/",
+        "https://maps.google.com/?cid=13076751397606418596"
+      ],
+      "hasChunks": [
+        {
+          "chunkId": "c_001",
+          "text": "Dr. Holcombe took ownership of the practice in 2018, continuing the legacy of care built by Dr. Glenn Miller. As a small, family-owned practice, you’ll see the same dentist at every visit.",
+          "sourceUrl": "https://zacharysholcombe.com/",
+          "pageTitle": "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_002",
+          "text": "Our practice is focused on providing personalized, comfortable care for the whole family in a welcoming environment.",
+          "sourceUrl": "https://zacharysholcombe.com/",
+          "pageTitle": "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        },
+        {
+          "chunkId": "c_003",
+          "text": "Conveniently located on Hendersonville Road in South Asheville, a short drive from Skyland, Arden, Fletcher and Biltmore Forest.",
+          "sourceUrl": "https://zacharysholcombe.com/",
+          "pageTitle": "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        },
+        {
+          "chunkId": "c_004",
+          "text": "We file all dental insurance claims for you. We’re an out-of-network provider for every plan, and many patients still use their benefits with us. Flexible financing is available through CareCredit and Cherry.",
+          "sourceUrl": "https://zacharysholcombe.com/",
+          "pageTitle": "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        },
+        {
+          "chunkId": "c_005",
+          "text": "Yes. New patients of all ages are always welcome.",
+          "sourceUrl": "https://zacharysholcombe.com/",
+          "pageTitle": "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_003",
+          "targetName": "Diagnostic & Preventative Care"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_004",
+          "targetName": "Children’s Dentistry"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_005",
+          "targetName": "Crowns, Bridges & Fillings"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_006",
+          "targetName": "Cosmetic Dentistry"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_007",
+          "targetName": "Emergency Dentistry"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_008",
+          "targetName": "Implant Restorations"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_009",
+          "targetName": "Complete & Partial Dentures"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_010",
+          "targetName": "Root Canals"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_011",
+          "targetName": "Tooth Extractions"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_012",
+          "targetName": "Gum Disease Treatment"
+        },
+        {
+          "predicate": "OFFERS",
+          "targetId": "e_013",
+          "targetName": "TMJ Treatment & Night Guards"
+        },
+        {
+          "predicate": "TARGETS",
+          "targetId": "e_015",
+          "targetName": "Asheville, North Carolina",
+          "confidence": "declared"
+        },
+        {
+          "predicate": "TARGETS",
+          "targetId": "e_016",
+          "targetName": "South Asheville",
+          "confidence": "declared"
+        }
+      ]
+    },
+    {
+      "entityId": "e_002",
+      "@type": "Person",
+      "name": "Dr. Zachary S. Holcombe, DMD",
+      "description": "Dr. Zachary S. Holcombe, DMD is the general dentist who leads Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. He is a Greenville, North Carolina native, earned his undergraduate degree from North Carolina State University and his Doctor of Dental Medicine degree from East Carolina University, and took ownership of the practice in 2018.",
+      "url": "https://zacharysholcombe.com/about.html#dr-holcombe",
+      "hasChunks": [
+        {
+          "chunkId": "c_006",
+          "text": "Dr. Holcombe is a Greenville, North Carolina, native who earned his undergraduate degree from North Carolina State University before receiving his Doctor of Dental Medicine degree from East Carolina University.",
+          "sourceUrl": "https://zacharysholcombe.com/about.html",
+          "pageTitle": "About Us | Zachary Holcombe D.M.D. – Asheville Dentist",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_007",
+          "text": "He has been serving patients in his practice since taking ownership in 2018 and is grateful for the opportunity to build lasting relationships with his patients and their families.",
+          "sourceUrl": "https://zacharysholcombe.com/about.html",
+          "pageTitle": "About Us | Zachary Holcombe D.M.D. – Asheville Dentist",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        },
+        {
+          "chunkId": "c_008",
+          "text": "A small, family-owned practice where you see the same dentist every visit, led by Dr. Holcombe since 2018",
+          "sourceUrl": "https://zacharysholcombe.com/periodontics.html",
+          "pageTitle": "Gum Disease Treatment in Asheville, NC | Periodontics",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "AFFILIATED_WITH",
+          "targetId": "e_001",
+          "targetName": "Zachary Holcombe D.M.D. General Dentistry"
+        }
+      ]
+    },
+    {
+      "entityId": "e_003",
+      "@type": "Service",
+      "name": "Diagnostic & Preventative Care",
+      "description": "Diagnostic & Preventative Care at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Regular exams, X-rays and professional cleanings to keep your teeth healthy and stop gum disease before it starts.",
+      "url": "https://zacharysholcombe.com/preventive-care.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_016",
+          "text": "Regular exams, X-rays and professional cleanings to keep your teeth healthy and stop gum disease before it starts.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_004",
+      "@type": "Service",
+      "name": "Children’s Dentistry",
+      "description": "Children’s Dentistry at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Gentle checkups, cleanings, fluoride and sealants that help kids build healthy habits for life.",
+      "url": "https://zacharysholcombe.com/childrens-dentistry.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_017",
+          "text": "Gentle checkups, cleanings, fluoride and sealants that help kids build healthy habits for life.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_005",
+      "@type": "Service",
+      "name": "Crowns, Bridges & Fillings",
+      "description": "Crowns, Bridges & Fillings at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Natural-looking crowns, bridges and tooth-colored fillings that restore strength and function.",
+      "url": "https://zacharysholcombe.com/crowns-bridges.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_018",
+          "text": "Natural-looking crowns, bridges and tooth-colored fillings that restore strength and function.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_009",
+          "text": "A crown is a custom cap that covers the entire visible part of a tooth. It protects a cracked, weakened or heavily filled tooth, restores its shape and improves its appearance.",
+          "sourceUrl": "https://zacharysholcombe.com/crowns-bridges.html",
+          "pageTitle": "Dental Crowns & Bridges in Asheville, NC | Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_006",
+      "@type": "Service",
+      "name": "Cosmetic Dentistry",
+      "description": "Cosmetic Dentistry at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Teeth whitening, veneers and tooth-colored restorations to help you smile with confidence.",
+      "url": "https://zacharysholcombe.com/cosmetic-dentistry.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_019",
+          "text": "Teeth whitening, veneers and tooth-colored restorations to help you smile with confidence.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_007",
+      "@type": "Service",
+      "name": "Emergency Dentistry",
+      "description": "Emergency Dentistry at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Toothache, broken tooth or lost crown? Call us and we’ll see you as quickly as possible.",
+      "url": "https://zacharysholcombe.com/emergency-dentistry.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_020",
+          "text": "Toothache, broken tooth or lost crown? Call us and we’ll see you as quickly as possible.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_015",
+          "text": "Yes. The office has same-day capacity for dental emergencies during its open hours, Monday–Thursday, 8:00 a.m.–5:00 p.m.",
+          "sourceUrl": "https://zacharysholcombe.com/emergency-dentistry.html",
+          "pageTitle": "Same-Day Emergency Dentist in Asheville, NC | Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ]
+    },
+    {
+      "entityId": "e_008",
+      "@type": "Service",
+      "name": "Implant Restorations",
+      "description": "Implant Restorations at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Implant crowns, bridges, snap-in dentures and fixed hybrids to replace missing teeth.",
+      "url": "https://zacharysholcombe.com/dental-implants.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_021",
+          "text": "Implant crowns, bridges, snap-in dentures and fixed hybrids to replace missing teeth.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_010",
+          "text": "Dr. Holcombe provides implant restorations — the custom teeth that attach to your implants, from a single crown to a full arch. The implant post itself is placed by a surgical specialist, and we’ll help coordinate your care from your first consultation to your finished smile.",
+          "sourceUrl": "https://zacharysholcombe.com/dental-implants.html",
+          "pageTitle": "Dental Implant Restorations in Asheville, NC | Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        },
+        {
+          "chunkId": "c_011",
+          "text": "A fixed hybrid replaces all or most of the teeth in an arch. Unlike a denture, you don’t take it out — it is screwed into place on the implants.",
+          "sourceUrl": "https://zacharysholcombe.com/dental-implants.html",
+          "pageTitle": "Dental Implant Restorations in Asheville, NC | Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "RELATES_TO",
+          "targetId": "e_009",
+          "targetName": "Complete & Partial Dentures"
+        }
+      ]
+    },
+    {
+      "entityId": "e_009",
+      "@type": "Service",
+      "name": "Complete & Partial Dentures",
+      "description": "Complete & Partial Dentures at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Complete and partial dentures, including implant-supported options, so you can chew and smile again.",
+      "url": "https://zacharysholcombe.com/dentures.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_022",
+          "text": "Complete and partial dentures, including implant-supported options, so you can chew and smile again.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_012",
+          "text": "For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch.",
+          "sourceUrl": "https://zacharysholcombe.com/dentures.html",
+          "pageTitle": "Dentures in Asheville, NC | Complete, Partial & Implant Dentures",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ]
+    },
+    {
+      "entityId": "e_010",
+      "@type": "Service",
+      "name": "Root Canals",
+      "description": "Root Canals at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Relieve tooth pain, remove infection and save your natural tooth.",
+      "url": "https://zacharysholcombe.com/root-canals.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_023",
+          "text": "Relieve tooth pain, remove infection and save your natural tooth.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_011",
+      "@type": "Service",
+      "name": "Tooth Extractions",
+      "description": "Tooth Extractions at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Gentle tooth extractions, surgical root tip extractions and alveoloplasty.",
+      "url": "https://zacharysholcombe.com/oral-surgery.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_024",
+          "text": "Gentle tooth extractions, surgical root tip extractions and alveoloplasty.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_012",
+      "@type": "Service",
+      "name": "Gum Disease Treatment",
+      "description": "Gum Disease Treatment at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Scaling and root planing and other periodontal treatments to protect your gums and bone.",
+      "url": "https://zacharysholcombe.com/periodontics.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_025",
+          "text": "Scaling and root planing and other periodontal treatments to protect your gums and bone.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_013",
+          "text": "A deep cleaning that removes plaque and calculus from below the gumline and smooths the root surfaces so the gums can heal and reattach.",
+          "sourceUrl": "https://zacharysholcombe.com/periodontics.html",
+          "pageTitle": "Gum Disease Treatment in Asheville, NC | Periodontics",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_014",
+          "text": "The area is numbed so you stay comfortable during treatment. Your gums may be tender for a few days afterward.",
+          "sourceUrl": "https://zacharysholcombe.com/periodontics.html",
+          "pageTitle": "Gum Disease Treatment in Asheville, NC | Periodontics",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "RELATES_TO",
+          "targetId": "e_003",
+          "targetName": "Diagnostic & Preventative Care"
+        }
+      ]
+    },
+    {
+      "entityId": "e_013",
+      "@type": "Service",
+      "name": "TMJ Treatment & Night Guards",
+      "description": "TMJ Treatment & Night Guards at Zachary Holcombe D.M.D. General Dentistry in Asheville, NC. Relief for jaw pain and custom night guards that protect your teeth from grinding.",
+      "url": "https://zacharysholcombe.com/tmj-night-guards.html",
+      "hasChunks": [
+        {
+          "chunkId": "c_026",
+          "text": "Relief for jaw pain and custom night guards that protect your teeth from grinding.",
+          "sourceUrl": "https://zacharysholcombe.com/services.html",
+          "pageTitle": "Dental Services in Asheville, NC | Zachary Holcombe D.M.D.",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        }
+      ]
+    },
+    {
+      "entityId": "e_014",
+      "@type": "Person",
+      "name": "Kelli Barber",
+      "description": "Kelli Barber is a registered dental hygienist at Zachary Holcombe D.M.D. General Dentistry, with 31 years of experience in dentistry and extensive periodontal experience.",
+      "hasChunks": [
+        {
+          "chunkId": "c_027",
+          "text": "Kelli is a registered dental hygienist with 31 years of experience in dentistry and a passion for helping patients achieve and maintain healthy smiles.",
+          "sourceUrl": "https://zacharysholcombe.com/about.html",
+          "pageTitle": "About Us | Zachary Holcombe D.M.D. – Asheville Dentist",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "definition"
+        },
+        {
+          "chunkId": "c_028",
+          "text": "With extensive periodontal experience and certification in dental anesthesia, Kelli strives to make every patient feel comfortable, connected, and well cared for.",
+          "sourceUrl": "https://zacharysholcombe.com/about.html",
+          "pageTitle": "About Us | Zachary Holcombe D.M.D. – Asheville Dentist",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "AFFILIATED_WITH",
+          "targetId": "e_001",
+          "targetName": "Zachary Holcombe D.M.D. General Dentistry"
+        }
+      ]
+    },
+    {
+      "entityId": "e_015",
+      "@type": "Place",
+      "name": "Asheville, North Carolina",
+      "description": "Asheville, NC is the city where Zachary Holcombe D.M.D. General Dentistry is located, at 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803.",
+      "hasChunks": [
+        {
+          "chunkId": "c_029",
+          "text": "Find us at 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803.",
+          "sourceUrl": "https://zacharysholcombe.com/new-patients.html",
+          "pageTitle": "New Patients & Forms | Asheville Dentist Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ]
+    },
+    {
+      "entityId": "e_016",
+      "@type": "Place",
+      "name": "South Asheville",
+      "description": "South Asheville is the part of Asheville where the practice is located, on Hendersonville Road, a short drive from Skyland, Arden, Fletcher and Biltmore Forest.",
+      "hasChunks": [
+        {
+          "chunkId": "c_030",
+          "text": "Conveniently located on Hendersonville Road in South Asheville, a short drive from Skyland, Arden, Fletcher and Biltmore Forest.",
+          "sourceUrl": "https://zacharysholcombe.com/contact.html",
+          "pageTitle": "Request an Appointment | Asheville Dentist Dr. Holcombe",
+          "publisher": "Zachary Holcombe D.M.D. General Dentistry",
+          "retrieved": "2026-12-27T11:10:14Z",
+          "contentType": "evidence"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "PART_OF",
+          "targetId": "e_015",
+          "targetName": "Asheville, North Carolina"
+        }
+      ]
+    }
+  ]
+}

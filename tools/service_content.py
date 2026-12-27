@@ -14,7 +14,8 @@ Each entry:
 
 
 def link(slug, text):
-    return f'<a href="/{slug}.html">{text}</a>'
+    path = slug if slug.endswith(".html") else f"{slug}.html"
+    return f'<a href="/{path}">{text}</a>'
 
 
 def h3_list(items):
@@ -48,7 +49,7 @@ SERVICE_CONTENT = {
         sections=[
             ("Why Preventive Dental Care Matters",
              "<p>Tooth decay and gum disease usually start quietly. In the early stages you may not feel any pain at all, which is why routine visits are so valuable: small problems are easier, more comfortable and less costly to treat when they are found early.</p>"
-             f"<p>Regular cleanings remove hardened plaque (calculus) that brushing and flossing can’t reach. Left in place, it irritates the gums and can lead to {link('periodontics', 'periodontal (gum) disease')}, which destroys the bone that supports your teeth.</p>"),
+             f"<p>Regular cleanings remove hardened plaque (calculus) that brushing and flossing can’t reach. Left in place, it irritates the gums and can lead to {link('periodontics', 'periodontal (gum) disease')}, which destroys the bone that supports your teeth. If you have been told you need a deep cleaning, read about {link('blog/scaling-and-root-planing-asheville', 'scaling and root planing in Asheville')}.</p>"),
             ("Preventive &amp; Diagnostic Services We Offer", h3_list([
                 ("Examinations and Consultations", "Dr. Holcombe checks your teeth, gums, bite and existing dental work, then talks with you about what he sees and any treatment options so you can make informed decisions."),
                 ("Professional Dental Cleanings", "Your hygienist removes plaque and calculus above and below the gumline and polishes your teeth, then shows you techniques tailored to your mouth."),
@@ -151,7 +152,7 @@ SERVICE_CONTENT = {
             ("Implant Restorations We Offer", h3_list([
                 ("Implant Crowns and Bridges", "These are similar to a traditional crown or bridge, except the restoration sits on the implant instead of your natural tooth."),
                 ("Implant Attachments for Dentures", f"Implants can be used as attachments for {link('dentures', 'traditional dentures')}, allowing them to “snap” into place. This increases the stability and retention of the denture."),
-                ("Fixed Hybrids", "A fixed hybrid replaces all or most of the teeth in an arch. Unlike a denture, you don’t take it out — it is screwed into place on the implants. It is more stable and smaller than a traditional denture, making it a great alternative for patients who struggle with a gag reflex."),
+                ("Fixed Hybrids", f"A fixed hybrid replaces all or most of the teeth in an arch. Unlike a denture, you don’t take it out — it is screwed into place on the implants. It is more stable and smaller than a traditional denture, making it a great alternative for patients who struggle with a gag reflex. Compare options in our guide to {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures in Asheville')}."),
             ])),
             ("Benefits of Dental Implants", bullets([
                 "Look, feel and function much like natural teeth",
@@ -200,7 +201,7 @@ SERVICE_CONTENT = {
                 ("Complete Dentures", "A full set of replacement teeth for the upper jaw, lower jaw or both, for patients who are missing all of their teeth in an arch."),
                 ("Partial Dentures", "A removable appliance that fills the gaps left by missing teeth and attaches to your remaining natural teeth. It also helps keep those teeth from shifting."),
                 ("Implant-Retained (Snap-In) Dentures", f"Implants act as anchors so your denture “snaps” into place, improving stability and chewing. <a href=\"/dental-implants.html\">Learn about dental implants</a>."),
-                ("Fixed Hybrids", "For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch."),
+                ("Fixed Hybrids", f"For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch. Learn more about {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures')} and {link('dental-implants', 'implant restorations')}."),
             ])),
             ("Signs Dentures May Help", bullets([
                 "You are missing several teeth or all teeth in an arch",
@@ -244,7 +245,7 @@ SERVICE_CONTENT = {
         meta="Tooth extractions, surgical root tip extractions and alveoloplasty with Dr. Zachary Holcombe in Asheville, NC. Clear aftercare. Call 828-684-3839.",
         lead=[
             "Oral surgery is needed in many situations, such as removing wisdom teeth, preparing the mouth for dentures, or extracting infected and non-restorable teeth.",
-            "We offer extractions and alveoloplasty — shaping of the bone after an extraction to help a denture fit better — in a comfortable, friendly setting.",
+            f"We offer extractions and alveoloplasty — shaping of the bone after an extraction to help a denture fit better — in a comfortable, friendly setting. If a tooth is causing sudden pain, swelling or a lost crown, see {link('emergency-dentistry', 'emergency dentistry')} and call 828-684-3839.",
         ],
         sections=[
             ("Oral Surgery Procedures We Offer", h3_list([
@@ -312,7 +313,7 @@ SERVICE_CONTENT = {
             ("What Raises Your Risk?",
              "<p>Dental hygiene habits, medications, smoking, alcohol, diet, general health and heredity can all play a role in how gum disease progresses. Conditions such as diabetes are also associated with gum disease.</p>"),
             ("Periodontal Treatments We Offer", h3_list([
-                ("Scaling &amp; Root Planing", "A deep cleaning that removes plaque and calculus from below the gumline and smooths the root surfaces so the gums can heal and reattach."),
+                ("Scaling &amp; Root Planing", f"A deep cleaning that removes plaque and calculus from below the gumline and smooths the root surfaces so the gums can heal and reattach. Read more about {link('blog/scaling-and-root-planing-asheville', 'scaling and root planing in Asheville')}."),
                 ("Periodontal Surgery", "When deep cleaning isn’t enough, surgical treatment can help reach and clean deeper areas and reduce pockets around the teeth."),
                 ("Gingival Medicament Placement", "Medication placed directly into gum pockets to help control bacteria and support healing."),
                 ("Gingivoplasty", "Reshaping of the gum tissue to restore healthier contours that are easier to keep clean."),
@@ -348,7 +349,7 @@ SERVICE_CONTENT = {
         meta="Relieve tooth pain and save your natural tooth with root canal treatment from Dr. Zachary Holcombe in Asheville, NC. Call 828-684-3839.",
         lead=[
             "A root canal is needed when decay or trauma has irreversibly damaged the nerve inside a tooth. The nerve cannot heal itself, so the tooth either needs a root canal or must be extracted.",
-            "If it isn’t treated promptly, an extremely painful and dangerous infection called a dental abscess may develop. Root canal treatment removes the infection and lets you keep your natural tooth.",
+            f"If it isn’t treated promptly, an extremely painful and dangerous infection called a dental abscess may develop. Root canal treatment removes the infection and lets you keep your natural tooth. If you have a toothache or other urgent symptoms, call us and read about {link('emergency-dentistry', 'emergency dentistry')}.",
         ],
         sections=[
             ("Signs You May Need a Root Canal",
@@ -406,7 +407,7 @@ SERVICE_CONTENT.update({
         ],
         sections=[
             ("Restorative Treatments We Offer", h3_list([
-                ("Dental Crowns", f"A crown is a custom cap that covers the entire visible part of a tooth. It protects a cracked, weakened or heavily filled tooth, restores its shape and improves its appearance. Crowns are also used to protect a tooth after a {link('root-canals', 'root canal')} and to restore {link('dental-implants', 'dental implants')}."),
+                ("Dental Crowns", f"A crown is a custom cap that covers the entire visible part of a tooth. It protects a cracked, weakened or heavily filled tooth, restores its shape and improves its appearance. Crowns are also used to protect a tooth after a {link('root-canals', 'root canal')} and to restore {link('dental-implants', 'dental implants')}. If you are weighing appearance-focused options, see {link('cosmetic-dentistry', 'cosmetic dentistry')}. For a patient guide, read {link('blog/dental-crowns-asheville', 'dental crowns in Asheville')}."),
                 ("Dental Bridges", "A bridge replaces one or more missing teeth by anchoring a replacement tooth to the teeth on each side of the gap. It restores your bite, helps you chew comfortably and keeps neighboring teeth from drifting."),
                 ("Tooth-Colored Fillings", "Resin composite fillings repair cavities and small chips while matching the natural color of your tooth, so they’re hard to notice."),
             ])),

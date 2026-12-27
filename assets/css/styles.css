@@ -159,6 +159,7 @@ p { margin: 0 0 1.1em; }
 .page-hero { background: var(--ink); color: var(--white); padding: 70px 0 60px; text-align: center; }
 .page-hero h1 { color: var(--white); font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 10px; }
 .page-hero p { color: #cfdde3; max-width: 680px; margin: 0 auto; }
+.page-hero a { color: var(--gold-1); }
 
 /* ---------- Why choose us strip ---------- */
 .why { display: grid; grid-template-columns: 1fr 2fr; }
@@ -526,6 +527,22 @@ p { margin: 0 0 1.1em; }
 .page-hero .breadcrumb { margin-bottom: 14px; }
 .faq-group { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin: 36px 0 6px; }
 .faq-group:first-child { margin-top: 0; }
+
+/* ---------- Blog articles ---------- */
+.article { max-width: 800px; margin: 0 auto; }
+.article h2 { font-size: clamp(1.55rem, 2.6vw, 2rem); margin-top: 1.5em; }
+.article h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 1.3em 0 .3em; }
+.article__meta { color: var(--muted); font-size: .92rem; }
+.article .svc-main__img, .article img.svc-main__img { float: none; width: 100%; margin: 0 0 24px; }
+.cards--blog .card__head { min-height: 4.6em; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 700px) {
+  .svc-table--stack, .svc-table--stack thead, .svc-table--stack tbody, .svc-table--stack th, .svc-table--stack td, .svc-table--stack tr { display: block; width: 100%; }
+  .svc-table--stack thead { display: none; }
+  .svc-table--stack tr { margin: 0 0 12px; border: 1px solid #dbe4e8; border-radius: 10px; overflow: hidden; }
+  .svc-table--stack td { border-bottom: 1px solid #eef2f4; padding: 10px 12px; }
+  .svc-table--stack td:last-child { border-bottom: 0; }
+  .svc-table--stack td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--ink); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+}
 
 /* ---------- Privacy / terms ---------- */
 .legal { max-width: 800px; }

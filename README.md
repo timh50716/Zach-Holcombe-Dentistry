@@ -23,6 +23,11 @@ All colors and fonts are CSS variables at the top of `assets/css/styles.css`.
 | `contact.html` | Phone, address, hours, map |
 | `privacy-policy.html` | Website privacy policy |
 | `terms-and-conditions.html` | Website terms and conditions |
+| `blog.html` | Patient-guide index |
+| `blog/scaling-and-root-planing-asheville.html` | Scaling and root planing guide |
+| `blog/hybrid-implant-dentures-asheville.html` | Hybrid implant dentures guide |
+| `blog/dental-crowns-asheville.html` | Dental crowns guide |
+| `entitymap.html` / `entitymap.json` | Published Entity Map |
 
 All text, reviews, photos, the logo and the PDF forms come from the current
 dentalasheville.com site. Service pages add general patient-education content (in
@@ -52,7 +57,9 @@ dentalasheville.com site. Service pages add general patient-education content (i
 - **Canonical `.html` URLs.** Pretty URLs are disabled. Inner pages 301 from extensionless and
   trailing-slash paths to the `.html` file (`/contact` → `/contact.html`). The homepage stays `/`.
   Internal links use those canonical paths. Legacy `/services/<service>/` URLs 301 to the matching
-  service page, with `/services.html` as the fallback.
+  service page, with `/services.html` as the fallback. `/blog`, `/blog/` and extensionless
+  `/blog/<article>` paths 301 to the matching `.html` URL. `/entitymap` and `/entitymap/` 301 to
+  `/entitymap.html`.
 
 Canonical URLs, schema, the sitemap, `robots.txt` and the llms files all use
 `https://zacharysholcombe.com`, the primary domain on Netlify (`www.` redirects to it). This is the
