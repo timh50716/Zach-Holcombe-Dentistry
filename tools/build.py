@@ -15,13 +15,13 @@ OUT = Path(sys.argv[1])
 
 # Production domain used for canonical URLs, schema, sitemap and llms.txt.
 SITE = "https://zacharysholcombe.com"  # primary domain on Netlify (www redirects here)
-UPDATED_ISO = "2026-11-13"
-UPDATED_TEXT = "November 2026"
+UPDATED_ISO = "2026-12-27"
+UPDATED_TEXT = "December 2026"
 PRACTICE = "Zachary Holcombe D.M.D. General Dentistry"
 
 PHONE = "828-684-3839"
 EMAIL = "office@dentalasheville.com"
-REQUEST = "contact.html#request"
+REQUEST = "/contact.html#request"
 TEL = "tel:+18286843839"
 ADDR1 = "1944 Hendersonville Rd., Suite B-2"
 ADDR2 = "Asheville, NC 28803"
@@ -46,7 +46,7 @@ SUNBURST = f'<svg class="review__mark" viewBox="-1 0 104 32" aria-hidden="true">
 
 # (page slug, name, photo or None, one-line summary used on cards and in meta descriptions)
 SERVICES = [
-    ("preventive-care", "Diagnostic & Preventative Care", "diagnostic.jpg",
+    ("preventive-care", "Diagnostic & Preventive Care", "diagnostic.jpg",
      "Regular exams, X-rays and professional cleanings to keep your teeth healthy and stop gum disease before it starts."),
     ("childrens-dentistry", "Children’s Dentistry", None,
      "Gentle checkups, cleanings, fluoride and sealants that help kids build healthy habits for life."),
@@ -77,6 +77,31 @@ HOURS = [("Monday", "8:00am – 5:00pm"), ("Tuesday", "8:00am – 5:00pm"), ("We
 
 def abs_url(filename):
     return f"{SITE}/" if filename == "index.html" else f"{SITE}/{filename}"
+
+
+def page_href(target):
+    """Canonical on-site path: '/' for home, '/page.html' for every inner page."""
+    if not target:
+        return target
+    if target.startswith(("http://", "https://", "mailto:", "tel:", "#")):
+        return target
+    path, sep, frag = target.partition("#")
+    suffix = f"#{frag}" if sep else ""
+    if path in ("/", "/index.html", "index.html", "./index.html"):
+        return f"/{suffix}" if suffix else "/"
+    if path.startswith("/"):
+        path = path[1:]
+    if path.endswith(".html"):
+        return f"/{path}{suffix}"
+    return target
+
+
+def canonicalize_html_links(markup):
+    """Rewrite relative .html hrefs so crawlers always see the canonical URL."""
+    def repl(match):
+        attr, quote, url = match.group(1), match.group(2), match.group(3)
+        return f"{attr}={quote}{page_href(url)}{quote}"
+    return re.sub(r'\b(href|action)=(["\'])([^"\']+)\2', repl, markup)
 
 
 def plain(text):
@@ -182,32 +207,33 @@ def asset_version(path):
     return hashlib.sha1((OUT / path).read_bytes()).hexdigest()[:8]
 
 
-# General practice FAQs. FAQPage schema is emitted on faq.html only; the home page shows the first few.
+# General practice FAQs. FAQPage schema is emitted on faq.html (all questions) and on the
+# home page (the first six questions shown there).
 GENERAL_FAQS = [
     ("Is Dr. Holcombe accepting new patients?",
-     "Yes. New patients of all ages are always welcome. <a href=\"contact.html#request\">Request an appointment online</a> or call 828-684-3839."),
+     "Yes. New patients of all ages are always welcome. <a href=\"/contact.html#request\">Request an appointment online</a> or call 828-684-3839."),
     ("What happens at my first visit?",
-     "Your first visit includes a comprehensive exam and X-rays, so Dr. Holcombe can get a complete picture of your dental health. For new adult patients, the comprehensive exam is $225. See our <a href=\"new-patients.html\">new patient information</a>."),
+     "Your first visit includes a comprehensive exam and X-rays, so Dr. Holcombe can get a complete picture of your dental health. For new adult patients, the comprehensive exam is $225. See our <a href=\"/new-patients.html\">new patient information</a>."),
     ("Do you accept dental insurance?",
-     "We file all dental insurance claims for you. We are an out-of-network provider for every insurance plan, and many patients with dental benefits still choose to see us. Call our office with your plan information and we’ll help you understand your coverage. <a href=\"new-patients.html#insurance\">Learn more about insurance</a>."),
+     "We file all dental insurance claims for you. We are an out-of-network provider for every insurance plan, and many patients with dental benefits still choose to see us. Call our office with your plan information and we’ll help you understand your coverage. <a href=\"/new-patients.html#insurance\">Learn more about insurance</a>."),
     ("Do you offer financing or payment plans?",
      "Yes. Flexible financing is available through CareCredit and Cherry, so you can get the care you need now and pay over time."),
     ("Do you see dental emergencies?",
-     "Yes. If you have a toothache, a broken tooth or a lost crown, call 828-684-3839 and we’ll do our best to see you as quickly as possible. New patients with urgent needs are welcome. Learn more about <a href=\"emergency-dentistry.html\">emergency dentistry</a>."),
+     "Yes. If you have a toothache, a broken tooth or a lost crown, call 828-684-3839 and we’ll do our best to see you as quickly as possible. New patients with urgent needs are welcome. Learn more about <a href=\"/emergency-dentistry.html\">emergency dentistry</a>."),
     ("Do you see children?",
-     "Yes. We’re a family practice and care for patients of all ages, from young children to senior adults. Learn more about <a href=\"childrens-dentistry.html\">children’s dentistry</a>."),
+     "Yes. We’re a family practice and care for patients of all ages, from young children to senior adults. Learn more about <a href=\"/childrens-dentistry.html\">children’s dentistry</a>."),
     ("Will I see the same dentist at every visit?",
      "Yes. We’re a small, family-owned practice, so you’ll see Dr. Holcombe at every visit and he’ll get to know you and your smile over time."),
     ("What are your office hours?",
      "We’re open Monday through Thursday, 8:00am to 5:00pm. The office is closed Friday through Sunday."),
     ("Where is your office?",
-     "We’re at 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803, in South Asheville. <a href=\"contact.html#visit\">Get directions and see the map</a>."),
+     "We’re at 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803, in South Asheville. <a href=\"/contact.html#visit\">Get directions and see the map</a>."),
     ("How do I schedule an appointment?",
-     "Call our office at 828-684-3839 or <a href=\"contact.html#request\">send an appointment request online</a>. Online requests aren’t confirmed until our office calls you to set a time."),
+     "Call our office at 828-684-3839 or <a href=\"/contact.html#request\">send an appointment request online</a>. Online requests aren’t confirmed until our office calls you to set a time."),
     ("Does Dr. Holcombe place dental implants?",
-     "Dr. Holcombe provides <a href=\"dental-implants.html\">implant restorations</a> — the crowns, bridges and dentures that attach to implants. The implant post is placed by a surgical specialist, and our office helps coordinate your care."),
+     "Dr. Holcombe provides <a href=\"/dental-implants.html\">implant restorations</a> — the crowns, bridges and dentures that attach to implants. The implant post is placed by a surgical specialist, and our office helps coordinate your care."),
     ("What dental services do you offer?",
-     "We offer <a href=\"preventive-care.html\">cleanings and checkups</a>, <a href=\"childrens-dentistry.html\">children’s dentistry</a>, <a href=\"crowns-bridges.html\">crowns, bridges and fillings</a>, <a href=\"cosmetic-dentistry.html\">cosmetic dentistry</a>, <a href=\"emergency-dentistry.html\">emergency care</a>, <a href=\"dental-implants.html\">implant restorations</a>, <a href=\"dentures.html\">dentures</a>, <a href=\"root-canals.html\">root canals</a>, <a href=\"oral-surgery.html\">tooth extractions</a>, <a href=\"periodontics.html\">gum disease treatment</a> and <a href=\"tmj-night-guards.html\">TMJ treatment and night guards</a>."),
+     "We offer <a href=\"/preventive-care.html\">cleanings and checkups</a>, <a href=\"/childrens-dentistry.html\">children’s dentistry</a>, <a href=\"/crowns-bridges.html\">crowns, bridges and fillings</a>, <a href=\"/cosmetic-dentistry.html\">cosmetic dentistry</a>, <a href=\"/emergency-dentistry.html\">emergency care</a>, <a href=\"/dental-implants.html\">implant restorations</a>, <a href=\"/dentures.html\">dentures</a>, <a href=\"/root-canals.html\">root canals</a>, <a href=\"/oral-surgery.html\">tooth extractions</a>, <a href=\"/periodontics.html\">gum disease treatment</a> and <a href=\"/tmj-night-guards.html\">TMJ treatment and night guards</a>."),
 ]
 
 
@@ -219,8 +245,8 @@ def faq_items(faqs):
 
 def crumb(*trail):
     """Visible breadcrumb: crumb(("Services", "services.html"), ("Current", None))."""
-    links = [f'<a href="index.html">Home</a>'] + [
-        f'<a href="{href}">{name}</a>' if href else f'<span aria-current="page">{name}</span>' for name, href in trail]
+    links = [f'<a href="/">Home</a>'] + [
+        f'<a href="{page_href(href)}">{name}</a>' if href else f'<span aria-current="page">{name}</span>' for name, href in trail]
     return f'<nav class="breadcrumb" aria-label="Breadcrumb">{" / ".join(links)}</nav>'
 
 
@@ -231,11 +257,11 @@ def hours_list():
 def nav_link(href, label, page):
     active = href == page or (href == "services.html" and page in SERVICE_PAGES)
     cur = ' aria-current="page"' if active else ""
-    return f'<a href="{href}"{cur}>{label}</a>'
+    return f'<a href="{page_href(href)}"{cur}>{label}</a>'
 
 
 def header(page):
-    svc = "".join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name, _, _ in SERVICES)
+    svc = "".join(f'<li><a href="/{slug}.html">{name}</a></li>' for slug, name, _, _ in SERVICES)
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="container">
@@ -248,16 +274,16 @@ def header(page):
 </div>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
+    <a class="logo" href="/"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__list">
         <li>{nav_link("index.html", "Home", page)}</li>
         <li class="has-sub">{nav_link("about.html", "About Us", page)}<button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show About pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button>
           <ul class="sub">
-            <li><a href="about.html#dr-holcombe">Meet Dr. Holcombe</a></li>
-            <li><a href="about.html#team">Our Team</a></li>
-            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="/about.html#dr-holcombe">Meet Dr. Holcombe</a></li>
+            <li><a href="/about.html#team">Our Team</a></li>
+            <li><a href="/faq.html">FAQs</a></li>
           </ul>
         </li>
         <li class="has-sub">{nav_link("services.html", "Services", page)}<button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Services pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></button>
@@ -308,7 +334,7 @@ ANALYTICS_JS = r"""<script>
       if (/review/i.test(text) && !/direction|map|find us|hendersonville/i.test(text)) return null;
       return "directions_click";
     }
-    if (/\/contact\.html$/i.test(url.pathname)) {
+    if (/\/contact(?:\.html)?$/i.test(url.pathname)) {
       if (url.hash === "#request" || /request an appointment|appointment request/i.test(text)) return "booking_click";
       if (url.hash === "#visit") return "directions_click";
     }
@@ -389,19 +415,21 @@ ANALYTICS_JS = r"""<script>
 def footer():
     return f"""<footer class="site-footer">
   <div class="container">
-    <a class="footer-logo" href="index.html"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
+    <a class="footer-logo" href="/"><img src="assets/img/logo.png" alt="Zachary Holcombe D.M.D. General Dentistry" width="242" height="81"></a>
     <p>{ADDR1}, {ADDR2} &nbsp;|&nbsp; <a href="{TEL}" style="color:#fff">{PHONE}</a> &nbsp;|&nbsp; <a href="mailto:{EMAIL}" style="color:#fff">{EMAIL}</a></p>
     <ul class="footer-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="new-patients.html">New Patients</a></li>
-      <li><a href="new-patients.html#insurance">Insurance &amp; Financing</a></li>
-      <li><a href="faq.html">FAQs</a></li>
-      <li><a href="contact.html">Request an Appointment</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About Us</a></li>
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/new-patients.html">New Patients</a></li>
+      <li><a href="/new-patients.html#insurance">Insurance &amp; Financing</a></li>
+      <li><a href="/faq.html">FAQs</a></li>
+      <li><a href="/contact.html">Request an Appointment</a></li>
+      <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="/terms-and-conditions.html">Terms &amp; Conditions</a></li>
       <li><a href="{FB}" target="_blank" rel="noopener">Facebook</a></li>
     </ul>
-    <ul class="footer-links footer-links--services" aria-label="Dental services">{"".join(f'<li><a href="{slug}.html">{name}</a></li>' for slug, name, _, _ in SERVICES)}</ul>
+    <ul class="footer-links footer-links--services" aria-label="Dental services">{"".join(f'<li><a href="/{slug}.html">{name}</a></li>' for slug, name, _, _ in SERVICES)}</ul>
     <small>&copy; <span id="year">2026</span> Zachary Holcombe D.M.D. General Dentistry. All rights reserved.</small>
     <small class="credit">Website designed &amp; built by <a href="https://avlmediasolutions.com/" target="_blank" rel="noopener">AVL Media Solutions</a></small>
   </div>
@@ -501,7 +529,7 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
 {footer()}</body>
 </html>
 """
-    (OUT / filename).write_text(html, encoding="utf-8")
+    (OUT / filename).write_text(canonicalize_html_links(html), encoding="utf-8")
 
 
 def visit_section():
@@ -690,7 +718,15 @@ home = f"""<section class="hero">
 </section>"""
 page("index.html", "Asheville Dentist | Zachary Holcombe D.M.D. General Dentistry",
      "Family dentist in Asheville, NC. Dr. Zachary Holcombe offers cleanings, crowns, cosmetic and emergency dentistry and children’s care. New patients welcome.",
-     home, priority="1.0", webpage_extra={"about": {"@id": DENTIST_ID}})
+     home, priority="1.0", webpage_extra={"about": {"@id": DENTIST_ID}},
+     nodes=[{
+         "@type": "FAQPage",
+         "@id": f"{SITE}/#faq",
+         "mainEntity": [
+             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+             for q, a in GENERAL_FAQS[:6]
+         ],
+     }])
 
 # ---------------- About ----------------
 # (first name shown, photo file in assets/img, role or "" if not known yet, bio html or "")
@@ -774,7 +810,7 @@ SERVICE_BY_SLUG = {slug: (name, img, summary) for slug, name, img, summary in SE
 
 def service_aside(current):
     links = "".join(
-        f'<li><a href="{slug}.html"{' aria-current="page"' if slug == current else ""}>{name}</a></li>'
+        f'<li><a href="/{slug}.html"{' aria-current="page"' if slug == current else ""}>{name}</a></li>'
         for slug, name, _, _ in SERVICES)
     return f"""<aside class="svc-aside" aria-label="Services and scheduling">
   <div class="svc-aside__box">
@@ -852,7 +888,7 @@ def service_page(slug, name, img, summary):
         )
     content = f"""<section class="page-hero">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / <span aria-current="page">{name}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services.html">Services</a> / <span aria-current="page">{name}</span></nav>
     <h1>{c["h1"]}</h1>
     <p>{hero_lede}</p>
   </div>
@@ -931,14 +967,14 @@ for slug, name, img, summary in SERVICES:
     service_page(slug, name, img, summary)
 
 svc_cards = "".join(
-    f"""<a class="svc-card" href="{slug}.html">
+    f"""<a class="svc-card" href="/{slug}.html">
   {f'<img src="assets/img/{img}" alt="{name}" loading="lazy" width="600" height="400">' if img else f'<div class="svc-card__art">{MARK}</div>'}
   <div class="svc-card__body"><h3>{name}</h3><p>{summary}</p><span class="svc-card__more">Learn more about {name.lower()} &rarr;</span></div>
 </a>""" for slug, name, img, summary in SERVICES)
 
 services = f"""<section class="page-hero">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Services</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Services</span></nav>
     <h1>Dental Services in Asheville, NC</h1>
     <p>We offer a wide range of services to help you achieve a state of oral health and give you the smile you want — all in a comfortable and friendly environment.</p>
   </div>
@@ -1113,6 +1149,89 @@ page("faq.html", "Dental FAQs | Asheville Dentist Dr. Zachary Holcombe",
          ],
      }])
 
+# ---------------- Privacy Policy / Terms ----------------
+privacy = f"""<section class="page-hero">
+  <div class="container">
+    {crumb(("Privacy Policy", None))}
+    <h1>Privacy Policy</h1>
+    <p>How {PRACTICE} handles information collected through this website.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container legal">
+    <p>This Privacy Policy describes how {PRACTICE} (“we,” “us”) handles information collected through <a href="{SITE}/">{SITE.replace("https://", "")}</a>. It covers this website only. Questions about your dental records should be directed to our office.</p>
+    <h2>Who we are</h2>
+    <p>{PRACTICE}<br>{ADDR1}<br>{ADDR2}<br>Phone: <a href="{TEL}">{PHONE}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <h2>Information we collect on this website</h2>
+    <p>If you send an appointment request, we collect the information you enter on the form: your name, phone number, optional email address, whether you are a new or current patient, the reason for the visit, preferred days and times for a call, and any short message you choose to include. Please do not include detailed health or medical information in the form. We will discuss your visit when we call.</p>
+    <p>Like most websites, our host and analytics tools may automatically receive technical information such as your browser type, device type, referring page and pages visited.</p>
+    <h2>How we use this information</h2>
+    <ul>
+      <li>To respond to appointment requests and contact you about scheduling</li>
+      <li>To operate, maintain and improve this website</li>
+      <li>To understand how visitors use the site, in aggregate</li>
+    </ul>
+    <h2>Analytics and similar tools</h2>
+    <p>This website uses Google Analytics 4 to measure visits and actions such as phone, email, directions and appointment-request clicks. Google may use cookies or similar technologies to provide that service. You can control cookies through your browser settings.</p>
+    <p>Some pages embed a Google Map, load Google Fonts, or show a Google “preferred sources” button. Those Google services may collect information according to Google’s own policies. Our site also links to our Facebook page and to third-party listing sites.</p>
+    <h2>How form requests are delivered</h2>
+    <p>Appointment requests submitted on this website are processed by our website host and emailed to our office so we can call you back. We use service providers only as needed to run the website and deliver those messages.</p>
+    <h2>Sharing</h2>
+    <p>We do not sell personal information collected through this website. We share information only with service providers that help us operate the site and respond to requests, or when we are required to do so by law.</p>
+    <h2>How long we keep information</h2>
+    <p>We keep appointment-request details only as long as needed to respond to you and to keep ordinary business records, unless a longer period is required by law.</p>
+    <h2>Children</h2>
+    <p>This website is intended for a general audience, including parents and guardians seeking dental care for children. The appointment form is meant to be submitted by an adult. Please call our office at <a href="{TEL}">{PHONE}</a> if you have questions about a child’s visit.</p>
+    <h2>Your choices</h2>
+    <p>You may call or email our office to ask what information we received from a website appointment request, or to ask us to update or delete that request information, subject to any records we must keep.</p>
+    <h2>Changes</h2>
+    <p>We may update this Privacy Policy from time to time. The date below shows when it was last revised.</p>
+    <h2>Contact</h2>
+    <p>If you have questions about this Privacy Policy, contact {PRACTICE} at <a href="{TEL}">{PHONE}</a>, <a href="mailto:{EMAIL}">{EMAIL}</a>, or {ADDR1}, {ADDR2}.</p>
+    <p class="page-meta">Last updated {UPDATED_TEXT}.</p>
+  </div>
+</section>"""
+page("privacy-policy.html", "Privacy Policy | Zachary Holcombe D.M.D.",
+     "Privacy Policy for the Zachary Holcombe D.M.D. General Dentistry website in Asheville, NC.",
+     privacy, crumbs=[("Privacy Policy", "privacy-policy.html")], priority="0.3")
+
+terms = f"""<section class="page-hero">
+  <div class="container">
+    {crumb(("Terms &amp; Conditions", None))}
+    <h1>Terms &amp; Conditions</h1>
+    <p>Please read these terms before using the {PRACTICE} website.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container legal">
+    <p>These Terms &amp; Conditions apply to your use of <a href="{SITE}/">{SITE.replace("https://", "")}</a>, the website of {PRACTICE}. By using this website, you agree to these terms.</p>
+    <h2>Practice information</h2>
+    <p>{PRACTICE}<br>{ADDR1}<br>{ADDR2}<br>Phone: <a href="{TEL}">{PHONE}</a><br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Hours: Monday–Thursday, 8:00am–5:00pm. Closed Friday–Sunday.</p>
+    <h2>Informational website</h2>
+    <p>The content on this website is general information about our practice and dental topics. It is not a diagnosis, treatment plan or substitute for an examination by a dentist. For advice about your own care, please contact our office.</p>
+    <h2>Appointments</h2>
+    <p>An appointment request sent through this website is a request only. It is not confirmed until our office calls you to set a time. For a dental emergency, please call <a href="{TEL}">{PHONE}</a>.</p>
+    <h2>No guarantee of treatment outcomes</h2>
+    <p>Every patient is different. Descriptions of services on this website are general and do not promise a particular result.</p>
+    <h2>Acceptable use</h2>
+    <p>Please use this website only for lawful purposes. Do not attempt to interfere with the site, submit false appointment requests, or send harmful code through the form.</p>
+    <h2>Third-party links and tools</h2>
+    <p>This website may link to other sites or load third-party tools such as maps, analytics or fonts. We are not responsible for the content or privacy practices of those third parties.</p>
+    <h2>Intellectual property</h2>
+    <p>The text, layout, logo and other materials on this website belong to {PRACTICE} or are used with permission. You may view the site for personal, non-commercial use. Please do not copy the site content for commercial use without permission.</p>
+    <h2>Disclaimer</h2>
+    <p>This website is provided as a convenience. We work to keep the information accurate, but we do not warrant that the site will always be available or that every detail will always be current.</p>
+    <h2>Changes</h2>
+    <p>We may update these Terms &amp; Conditions from time to time. Continued use of the website after an update means you accept the revised terms. The date below shows when they were last revised.</p>
+    <h2>Contact</h2>
+    <p>Questions about these terms can be sent to {PRACTICE} at <a href="{TEL}">{PHONE}</a>, <a href="mailto:{EMAIL}">{EMAIL}</a>, or {ADDR1}, {ADDR2}.</p>
+    <p class="page-meta">Last updated {UPDATED_TEXT}.</p>
+  </div>
+</section>"""
+page("terms-and-conditions.html", "Terms & Conditions | Zachary Holcombe D.M.D.",
+     "Terms and Conditions for using the Zachary Holcombe D.M.D. General Dentistry website in Asheville, NC.",
+     terms, crumbs=[("Terms & Conditions", "terms-and-conditions.html")], priority="0.3")
+
 # ---------------- Thank you (form confirmation) ----------------
 thanks = f"""<section class="page-hero">
   <div class="container">
@@ -1203,10 +1322,11 @@ def md(fragment):
     def rel_link(match):
         href, text = match.group(1), match.group(2)
         path, _, frag = href.partition("#")
-        url = abs_url(path) + (f"#{frag}" if frag else "")
+        filename = "index.html" if path in ("/", "") else path.lstrip("/")
+        url = abs_url(filename) + (f"#{frag}" if frag else "")
         return f"[{text}]({url})"
 
-    t = re.sub(r'<a href="([^":]+\.html(?:#[^"]*)?)">(.*?)</a>', rel_link, t)
+    t = re.sub(r'<a href="((?:/)?[^":]*\.html(?:#[^"]*)?|/)">(.*?)</a>', rel_link, t)
     t = re.sub(r"<h3>(.*?)</h3>", r"\n#### \1\n", t)
     t = re.sub(r"<li>(.*?)</li>", r"- \1\n", t)
     t = re.sub(r"</p>", "\n\n", t)
@@ -1249,6 +1369,8 @@ svc_lines = "\n".join(f"- [{plain(name)}]({abs_url(slug + '.html')}): {summary}"
 - [Insurance & Financing]({abs_url('new-patients.html')}#insurance): insurance filing and CareCredit / Cherry financing
 - [All Services]({abs_url('services.html')}): overview of every service
 - [FAQs]({abs_url('faq.html')}): new patients, insurance, financing, emergencies, children and scheduling
+- [Privacy Policy]({abs_url('privacy-policy.html')}): how this website handles appointment-request and analytics information
+- [Terms & Conditions]({abs_url('terms-and-conditions.html')}): terms for using this website
 
 ## Optional
 

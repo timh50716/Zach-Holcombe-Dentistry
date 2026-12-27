@@ -103,7 +103,7 @@
       }).then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
           if (!res.ok || !body.ok) throw body;
-          window.location.href = 'thank-you.html';
+          window.location.href = '/thank-you.html';
         });
       }).catch(reqFail);
     });

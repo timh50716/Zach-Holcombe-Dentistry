@@ -19,7 +19,7 @@
 
 ## Services
 
-- [Diagnostic & Preventative Care](https://zacharysholcombe.com/preventive-care.html): Regular exams, X-rays and professional cleanings to keep your teeth healthy and stop gum disease before it starts.
+- [Diagnostic & Preventive Care](https://zacharysholcombe.com/preventive-care.html): Regular exams, X-rays and professional cleanings to keep your teeth healthy and stop gum disease before it starts.
 - [Children’s Dentistry](https://zacharysholcombe.com/childrens-dentistry.html): Gentle checkups, cleanings, fluoride and sealants that help kids build healthy habits for life.
 - [Crowns, Bridges & Fillings](https://zacharysholcombe.com/crowns-bridges.html): Natural-looking crowns, bridges and tooth-colored fillings that restore strength and function.
 - [Cosmetic Dentistry](https://zacharysholcombe.com/cosmetic-dentistry.html): Teeth whitening, veneers and tooth-colored restorations to help you smile with confidence.
@@ -39,6 +39,8 @@
 - [Insurance & Financing](https://zacharysholcombe.com/new-patients.html#insurance): insurance filing and CareCredit / Cherry financing
 - [All Services](https://zacharysholcombe.com/services.html): overview of every service
 - [FAQs](https://zacharysholcombe.com/faq.html): new patients, insurance, financing, emergencies, children and scheduling
+- [Privacy Policy](https://zacharysholcombe.com/privacy-policy.html): how this website handles appointment-request and analytics information
+- [Terms & Conditions](https://zacharysholcombe.com/terms-and-conditions.html): terms for using this website
 
 ## Optional
 
