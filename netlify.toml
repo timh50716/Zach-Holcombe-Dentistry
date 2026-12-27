@@ -3,6 +3,11 @@
   publish = "."
   command = ""
 
+# Keep .html as the public URL. Pretty URLs would rewrite internal links to
+# extensionless paths and leave both /about and /about.html returning 200.
+[build.processing.html]
+  pretty_urls = false
+
 # Server-side functions (appointment form -> Resend). Secrets live in Netlify env vars only.
 [functions]
   directory = "netlify/functions"
@@ -12,6 +17,7 @@
 # content hash (?v=...) added by tools/build.py.
 
 # Keep build tooling and docs off the public site.
+
 [[redirects]]
   from = "/tools/*"
   to = "/404.html"
@@ -33,6 +39,7 @@
 # Old domain -> new domain. Takes effect once dentalasheville.com (and www) is added to this
 # Netlify site as a domain alias. Old WordPress paths go to their new pages; everything else
 # keeps its path. Must stay above the path-only rules below.
+
 [[redirects]]
   from = "https://dentalasheville.com/about-us/*"
   to = "https://zacharysholcombe.com/about.html"
@@ -40,8 +47,32 @@
   force = true
 
 [[redirects]]
-  from = "https://dentalasheville.com/services/*"
-  to = "https://zacharysholcombe.com/services.html"
+  from = "https://dentalasheville.com/about-us"
+  to = "https://zacharysholcombe.com/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/about"
+  to = "https://zacharysholcombe.com/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/contact-us/*"
+  to = "https://zacharysholcombe.com/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/contact-us"
+  to = "https://zacharysholcombe.com/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/contact"
+  to = "https://zacharysholcombe.com/contact.html"
   status = 301
   force = true
 
@@ -52,8 +83,440 @@
   force = true
 
 [[redirects]]
-  from = "https://dentalasheville.com/contact-us/*"
-  to = "https://zacharysholcombe.com/contact.html"
+  from = "https://dentalasheville.com/forms"
+  to = "https://zacharysholcombe.com/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-and-preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-and-preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-and-preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/diagnostic-and-preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/childrens-dentistry"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/childrens-dentistry/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/children-dentistry"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/children-dentistry/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/childrens"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/childrens/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns-bridges"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns-bridges/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns-bridges-fillings"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns-bridges-fillings/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/crowns/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/bridges"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/bridges/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/fillings"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/fillings/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/cosmetic-dentistry"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/cosmetic-dentistry/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/veneers"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/veneers/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/teeth-whitening"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/teeth-whitening/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/emergency-dentistry"
+  to = "https://zacharysholcombe.com/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/emergency-dentistry/"
+  to = "https://zacharysholcombe.com/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/dental-implants"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/dental-implants/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/implants"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/implants/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/implant-restorations"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/implant-restorations/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/complete-and-partial-dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/complete-and-partial-dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/complete-partial-dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/complete-partial-dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/root-canals"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/root-canals/"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/root-canal"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/root-canal/"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/oral-surgery"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/oral-surgery/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tooth-extractions"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tooth-extractions/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/extractions"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/extractions/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/periodontics"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/periodontics/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/gum-disease"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/gum-disease/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/gum-disease-treatment"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/gum-disease-treatment/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tmj-night-guards"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tmj-night-guards/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tmj"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/tmj/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/night-guards"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/night-guards/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services/*"
+  to = "https://zacharysholcombe.com/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://dentalasheville.com/services"
+  to = "https://zacharysholcombe.com/services.html"
   status = 301
   force = true
 
@@ -70,14 +533,14 @@
   force = true
 
 [[redirects]]
-  from = "https://www.dentalasheville.com/services/*"
-  to = "https://zacharysholcombe.com/services.html"
+  from = "https://www.dentalasheville.com/about-us"
+  to = "https://zacharysholcombe.com/about.html"
   status = 301
   force = true
 
 [[redirects]]
-  from = "https://www.dentalasheville.com/forms/*"
-  to = "https://zacharysholcombe.com/new-patients.html"
+  from = "https://www.dentalasheville.com/about"
+  to = "https://zacharysholcombe.com/about.html"
   status = 301
   force = true
 
@@ -88,12 +551,470 @@
   force = true
 
 [[redirects]]
+  from = "https://www.dentalasheville.com/contact-us"
+  to = "https://zacharysholcombe.com/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/contact"
+  to = "https://zacharysholcombe.com/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/forms/*"
+  to = "https://zacharysholcombe.com/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/forms"
+  to = "https://zacharysholcombe.com/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-and-preventative-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-and-preventative-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-and-preventive-care"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/diagnostic-and-preventive-care/"
+  to = "https://zacharysholcombe.com/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/childrens-dentistry"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/childrens-dentistry/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/children-dentistry"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/children-dentistry/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/childrens"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/childrens/"
+  to = "https://zacharysholcombe.com/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns-bridges"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns-bridges/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns-bridges-fillings"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns-bridges-fillings/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/crowns/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/bridges"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/bridges/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/fillings"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/fillings/"
+  to = "https://zacharysholcombe.com/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/cosmetic-dentistry"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/cosmetic-dentistry/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/veneers"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/veneers/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/teeth-whitening"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/teeth-whitening/"
+  to = "https://zacharysholcombe.com/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/emergency-dentistry"
+  to = "https://zacharysholcombe.com/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/emergency-dentistry/"
+  to = "https://zacharysholcombe.com/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/dental-implants"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/dental-implants/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/implants"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/implants/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/implant-restorations"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/implant-restorations/"
+  to = "https://zacharysholcombe.com/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/complete-and-partial-dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/complete-and-partial-dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/complete-partial-dentures"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/complete-partial-dentures/"
+  to = "https://zacharysholcombe.com/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/root-canals"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/root-canals/"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/root-canal"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/root-canal/"
+  to = "https://zacharysholcombe.com/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/oral-surgery"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/oral-surgery/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tooth-extractions"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tooth-extractions/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/extractions"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/extractions/"
+  to = "https://zacharysholcombe.com/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/periodontics"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/periodontics/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/gum-disease"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/gum-disease/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/gum-disease-treatment"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/gum-disease-treatment/"
+  to = "https://zacharysholcombe.com/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tmj-night-guards"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tmj-night-guards/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tmj"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/tmj/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/night-guards"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/night-guards/"
+  to = "https://zacharysholcombe.com/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services/*"
+  to = "https://zacharysholcombe.com/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dentalasheville.com/services"
+  to = "https://zacharysholcombe.com/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://www.dentalasheville.com/*"
   to = "https://zacharysholcombe.com/:splat"
   status = 301
   force = true
 
 # Old WordPress URLs from dentalasheville.com -> new pages (keeps search rankings and bookmarks).
+# Specific /services/<service> rules must stay above the /services/* fallback.
+
 [[redirects]]
   from = "/about-us/*"
   to = "/about.html"
@@ -101,8 +1022,20 @@
   force = true
 
 [[redirects]]
-  from = "/services/*"
-  to = "/services.html"
+  from = "/about-us"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us/*"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact.html"
   status = 301
   force = true
 
@@ -113,8 +1046,707 @@
   force = true
 
 [[redirects]]
-  from = "/contact-us/*"
+  from = "/forms"
+  to = "/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/preventive-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/preventive-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/preventative-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/preventative-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-preventative-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-preventative-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-preventive-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-preventive-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-and-preventative-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-and-preventative-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-and-preventive-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/diagnostic-and-preventive-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/childrens-dentistry"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/childrens-dentistry/"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/children-dentistry"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/children-dentistry/"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/childrens"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/childrens/"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns-bridges"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns-bridges/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns-bridges-fillings"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns-bridges-fillings/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/crowns/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bridges"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bridges/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/fillings"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/fillings/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/cosmetic-dentistry"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/cosmetic-dentistry/"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/veneers"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/veneers/"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/teeth-whitening"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/teeth-whitening/"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/emergency-dentistry"
+  to = "/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/emergency-dentistry/"
+  to = "/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/dental-implants"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/dental-implants/"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/implants"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/implants/"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/implant-restorations"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/implant-restorations/"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/dentures"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/dentures/"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/complete-and-partial-dentures"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/complete-and-partial-dentures/"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/complete-partial-dentures"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/complete-partial-dentures/"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/root-canals"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/root-canals/"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/root-canal"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/root-canal/"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/oral-surgery"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/oral-surgery/"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tooth-extractions"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tooth-extractions/"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/extractions"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/extractions/"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/periodontics"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/periodontics/"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/gum-disease"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/gum-disease/"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/gum-disease-treatment"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/gum-disease-treatment/"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tmj-night-guards"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tmj-night-guards/"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tmj"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/tmj/"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/night-guards"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/night-guards/"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/*"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/"
+  to = "/services.html"
+  status = 301
+  force = true
+
+# Canonical .html URLs. Extensionless and trailing-slash variants 301 to the .html file.
+# Homepage stays /. force = true so the .html file does not shadow the extensionless path.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/new-patients"
+  to = "/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/new-patients/"
+  to = "/new-patients.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
   to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq/"
+  to = "/faq.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/thank-you.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you/"
+  to = "/thank-you.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/preventive-care"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/preventive-care/"
+  to = "/preventive-care.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/childrens-dentistry"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/childrens-dentistry/"
+  to = "/childrens-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/crowns-bridges"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/crowns-bridges/"
+  to = "/crowns-bridges.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cosmetic-dentistry"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cosmetic-dentistry/"
+  to = "/cosmetic-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/emergency-dentistry"
+  to = "/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/emergency-dentistry/"
+  to = "/emergency-dentistry.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dental-implants"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dental-implants/"
+  to = "/dental-implants.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dentures"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dentures/"
+  to = "/dentures.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/root-canals"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/root-canals/"
+  to = "/root-canals.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/oral-surgery"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/oral-surgery/"
+  to = "/oral-surgery.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/periodontics"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/periodontics/"
+  to = "/periodontics.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tmj-night-guards"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tmj-night-guards/"
+  to = "/tmj-night-guards.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy-policy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy/"
+  to = "/privacy-policy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/terms-and-conditions.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-and-conditions/"
+  to = "/terms-and-conditions.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy-policy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms-and-conditions.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms/"
+  to = "/terms-and-conditions.html"
   status = 301
   force = true
 

@@ -527,6 +527,12 @@ p { margin: 0 0 1.1em; }
 .faq-group { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin: 36px 0 6px; }
 .faq-group:first-child { margin-top: 0; }
 
+/* ---------- Privacy / terms ---------- */
+.legal { max-width: 800px; }
+.legal h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); margin-top: 1.6em; }
+.legal ul { margin: 0 0 1.1em; padding-left: 1.2em; }
+.legal li { margin-bottom: .4em; }
+
 /* appointment request: notes and submit status */
 .form-grid__wide { grid-column: 1 / -1; }
 .form-note { font-size: .88rem; color: var(--muted); margin: 0; }

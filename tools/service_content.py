@@ -14,7 +14,7 @@ Each entry:
 
 
 def link(slug, text):
-    return f'<a href="{slug}.html">{text}</a>'
+    return f'<a href="/{slug}.html">{text}</a>'
 
 
 def h3_list(items):
@@ -199,7 +199,7 @@ SERVICE_CONTENT = {
             ("Denture Options", h3_list([
                 ("Complete Dentures", "A full set of replacement teeth for the upper jaw, lower jaw or both, for patients who are missing all of their teeth in an arch."),
                 ("Partial Dentures", "A removable appliance that fills the gaps left by missing teeth and attaches to your remaining natural teeth. It also helps keep those teeth from shifting."),
-                ("Implant-Retained (Snap-In) Dentures", f"Implants act as anchors so your denture “snaps” into place, improving stability and chewing. <a href=\"dental-implants.html\">Learn about dental implants</a>."),
+                ("Implant-Retained (Snap-In) Dentures", f"Implants act as anchors so your denture “snaps” into place, improving stability and chewing. <a href=\"/dental-implants.html\">Learn about dental implants</a>."),
                 ("Fixed Hybrids", "For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch."),
             ])),
             ("Signs Dentures May Help", bullets([
@@ -457,7 +457,7 @@ SERVICE_CONTENT.update({
         updated_text="December 23, 2026",
         faq_title="Frequently Asked Questions",
         lead=[
-            "<strong>For a same-day emergency dental appointment in Asheville, call Zachary Holcombe, DMD at <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a> as early as you can, Monday–Thursday, 8:00 a.m.–5:00 p.m. The South Asheville office sees new and current patients with urgent problems and has same-day capacity for emergencies.</strong>",
+            "<strong>For a same-day emergency dental appointment in Asheville, call Zachary Holcombe, DMD at <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"/contact.html#request\">form on zacharysholcombe.com</a> as early as you can, Monday–Thursday, 8:00 a.m.–5:00 p.m. The South Asheville office sees new and current patients with urgent problems and has same-day capacity for emergencies.</strong>",
             "<strong>The office is closed Friday–Sunday and does not offer after-hours care, so if you have swelling that affects breathing or swallowing, bleeding that won't stop, or a serious head or face injury, go to the nearest emergency room or call 911.</strong>",
         ],
         sections=[
@@ -476,10 +476,10 @@ SERVICE_CONTENT.update({
                 ],
             )),
             ("Where the office is and how to reach it", bullets([
-                f"<strong>Practice:</strong> Zachary Holcombe D.M.D. General Dentistry, 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803 (South Asheville; a short drive from Skyland, Arden, Fletcher and Biltmore Forest). <a href=\"contact.html#visit\">Get directions</a>.",
-                "<strong>Phone and form:</strong> <a href=\"tel:+18286843839\">828-684-3839</a>, or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a>. For urgent needs, calling is the fastest way to reach the team; an online request is not confirmed until the office gets back to you.",
+                f"<strong>Practice:</strong> Zachary Holcombe D.M.D. General Dentistry, 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803 (South Asheville; a short drive from Skyland, Arden, Fletcher and Biltmore Forest). <a href=\"/contact.html#visit\">Get directions</a>.",
+                "<strong>Phone and form:</strong> <a href=\"tel:+18286843839\">828-684-3839</a>, or fill out the <a href=\"/contact.html#request\">form on zacharysholcombe.com</a>. For urgent needs, calling is the fastest way to reach the team; an online request is not confirmed until the office gets back to you.",
                 "<strong>Hours:</strong> Monday–Thursday 8:00 a.m.–5:00 p.m. Closed Friday, Saturday and Sunday. No after-hours care.",
-                f"<strong>Dentist:</strong> <a href=\"about.html#dr-holcombe\">Dr. Zachary S. Holcombe, DMD</a> (East Carolina University dental degree; undergraduate studies at NC State); leads this small family-owned practice since 2018, and patients see the same dentist every visit.",
+                f"<strong>Dentist:</strong> <a href=\"/about.html#dr-holcombe\">Dr. Zachary S. Holcombe, DMD</a> (East Carolina University dental degree; undergraduate studies at NC State); leads this small family-owned practice since 2018, and patients see the same dentist every visit.",
             ], single=True)),
             ("What to do until you are seen (from the practice's emergency page)", h3_list([
                 ("Toothache", "Rinse with warm water, gently floss to remove anything caught between the teeth, and use a cold compress on the outside of the cheek. Don't put aspirin directly on the gums."),
@@ -497,17 +497,17 @@ SERVICE_CONTENT.update({
             ], single=True)),
             ("Sources",
              "<ul class=\"checklist checklist--single\">"
-             "<li><a href=\"emergency-dentistry.html\">Zachary Holcombe D.M.D. General Dentistry, “Emergency Dentist in Asheville, NC”</a></li>"
-             "<li>Same practice, <a href=\"faq.html\">FAQ</a></li>"
-             "<li>Same practice, <a href=\"new-patients.html\">New Patients</a> (exam fee, insurance, financing)</li>"
-             "<li>Same practice, <a href=\"contact.html\">Contact and hours</a></li>"
-             "<li>Same practice, <a href=\"oral-surgery.html\">Tooth Extractions &amp; Oral Surgery</a></li>"
-             "<li>Same practice, <a href=\"dentures.html\">Dentures</a></li>"
+             "<li><a href=\"/emergency-dentistry.html\">Zachary Holcombe D.M.D. General Dentistry, “Emergency Dentist in Asheville, NC”</a></li>"
+             "<li>Same practice, <a href=\"/faq.html\">FAQ</a></li>"
+             "<li>Same practice, <a href=\"/new-patients.html\">New Patients</a> (exam fee, insurance, financing)</li>"
+             "<li>Same practice, <a href=\"/contact.html\">Contact and hours</a></li>"
+             "<li>Same practice, <a href=\"/oral-surgery.html\">Tooth Extractions &amp; Oral Surgery</a></li>"
+             "<li>Same practice, <a href=\"/dentures.html\">Dentures</a></li>"
              "</ul>"),
         ],
         faqs=[
             ("Do you see emergency patients who aren't current patients?",
-             "Yes. The practice welcomes new patients with urgent dental problems. Call <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"contact.html#request\">form on zacharysholcombe.com</a>, tell the team what happened and how you feel, and they will do their best to see you the same day."),
+             "Yes. The practice welcomes new patients with urgent dental problems. Call <a href=\"tel:+18286843839\">828-684-3839</a> or fill out the <a href=\"/contact.html#request\">form on zacharysholcombe.com</a>, tell the team what happened and how you feel, and they will do their best to see you the same day."),
             ("Can I get a same-day emergency appointment?",
              "Yes. The office has same-day capacity for dental emergencies during its open hours, Monday–Thursday, 8:00 a.m.–5:00 p.m. Call as early in the day as you can."),
             ("Are there any weekend dentists in Asheville?",

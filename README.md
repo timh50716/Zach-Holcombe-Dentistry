@@ -21,6 +21,8 @@ All colors and fonts are CSS variables at the top of `assets/css/styles.css`.
 | `preventive-care.html`, `cosmetic-dentistry.html`, `dental-implants.html`, `dentures.html`, `oral-surgery.html`, `periodontics.html`, `root-canals.html` | One page per service, with a sidebar linking the others |
 | `new-patients.html` | First-visit steps and downloadable patient forms |
 | `contact.html` | Phone, address, hours, map |
+| `privacy-policy.html` | Website privacy policy |
+| `terms-and-conditions.html` | Website terms and conditions |
 
 All text, reviews, photos, the logo and the PDF forms come from the current
 dentalasheville.com site. Service pages add general patient-education content (in
@@ -47,6 +49,10 @@ dentalasheville.com site. Service pages add general patient-education content (i
 - **`404.html`** (noindex) and **301 redirects** in `netlify.toml` from the old WordPress URLs
   (`/about-us/`, `/services/`, `/forms/`, `/contact-us/`, the old PDF links) so existing rankings and
   bookmarks carry over. `/tools/` and `README.md` return 404 on the live site.
+- **Canonical `.html` URLs.** Pretty URLs are disabled. Inner pages 301 from extensionless and
+  trailing-slash paths to the `.html` file (`/contact` → `/contact.html`). The homepage stays `/`.
+  Internal links use those canonical paths. Legacy `/services/<service>/` URLs 301 to the matching
+  service page, with `/services.html` as the fallback.
 
 Canonical URLs, schema, the sitemap, `robots.txt` and the llms files all use
 `https://zacharysholcombe.com`, the primary domain on Netlify (`www.` redirects to it). This is the
@@ -54,7 +60,9 @@ Canonical URLs, schema, the sitemap, `robots.txt` and the llms files all use
 Search Console. When content changes, update `UPDATED_ISO` / `UPDATED_TEXT` in `tools/build.py`.
 
 Also built in: a general FAQ page (`faq.html`, with `FAQPage` schema) and a six-question FAQ section
-on the home page; visible breadcrumbs on every inner page; service links in the footer; `geo`,
+on the home page (also with `FAQPage` schema matching those visible questions); visible breadcrumbs
+on every inner page; service links in the footer; Privacy Policy and Terms & Conditions pages linked
+from the footer; `geo`,
 `areaServed` and a service `OfferCatalog` in the `Dentist` schema; an image sitemap; and square
 favicons (`favicon.ico`, `assets/img/favicon.svg`, `assets/img/apple-touch-icon.png`) for search
 results and phone home screens.
