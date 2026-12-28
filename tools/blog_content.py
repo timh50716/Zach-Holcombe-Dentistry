@@ -1,12 +1,14 @@
 """Published patient-education articles for /blog/.
 
-Copy comes from the Dec 27, 2026 drafts. YAML frontmatter and review notes
-are omitted. Facts are limited to those drafts and verified site details.
+Copy comes from the Dec 27 and Dec 28, 2026 drafts. YAML frontmatter and review
+notes are omitted. Facts are limited to those drafts and verified site details.
 """
 
 ARTICLES = [
     {
         "slug": "scaling-and-root-planing-asheville",
+        "date_published": "2026-12-27",
+        "date_modified": "2026-12-27",
         "title": "Scaling and Root Planing in Asheville, NC | Dr. Holcombe",
         "meta": "Told you need a deep cleaning? Learn what scaling and root planing involves, what to expect, and how to keep your gums healthy. Dr. Holcombe, Asheville.",
         "h1": "Scaling and Root Planing in Asheville, NC: What a Deep Cleaning Involves",
@@ -95,6 +97,8 @@ ARTICLES = [
     },
     {
         "slug": "hybrid-implant-dentures-asheville",
+        "date_published": "2026-12-27",
+        "date_modified": "2026-12-28",
         "title": "Hybrid Implant Dentures in Asheville, NC | Dr. Holcombe",
         "meta": "Hybrid implant dentures are fixed teeth screwed onto implants, so you don't take them out. Compare hybrids and snap-in dentures with Dr. Holcombe.",
         "h1": "Hybrid Implant Dentures in Asheville, NC: Fixed Teeth That Stay In",
@@ -120,7 +124,7 @@ ARTICLES = [
 <tr><td data-label="Option">Fixed hybrid</td><td data-label="How it stays in place">Screwed onto implants</td><td data-label="Do you take it out?">No, it stays in</td><td data-label="Good fit for">Patients who want teeth that don't come out</td></tr>
 </tbody>
 </table></div>
-<p>Snap-in dentures and fixed hybrids both use implants, but they work differently. A snap-in denture is held by implant attachments and can be removed. A fixed hybrid is screwed into place and stays in.</p>
+<p>Snap-in dentures and fixed hybrids both use implants, but they work differently. A snap-in denture is held by implant attachments and can be removed. A fixed hybrid is screwed into place and stays in. For a closer comparison of those two options, read <a href="/blog/all-on-4-vs-snap-in-dentures-asheville.html">All-on-4 fixed hybrid vs. snap-in dentures</a>.</p>
 <h2>What are the benefits of a fixed hybrid?</h2>
 <p>Based on how our office describes implant restorations, implants can:</p>
 <ul class="checklist checklist--single">
@@ -175,6 +179,8 @@ ARTICLES = [
     },
     {
         "slug": "dental-crowns-asheville",
+        "date_published": "2026-12-27",
+        "date_modified": "2026-12-28",
         "title": "Dental Crowns in Asheville, NC | Dr. Holcombe",
         "meta": "Need a dental crown in Asheville? Learn when a crown is recommended, what happens at each visit, and how to care for it. Dr. Holcombe, South Asheville.",
         "h1": "Dental Crowns in Asheville, NC: When You Need One and What to Expect",
@@ -197,6 +203,7 @@ ARTICLES = [
 <li>Restoring a dental implant</li>
 </ul>
 <p>Because you see the same dentist at every visit, Dr. Holcombe gets to know your teeth over time, so he can catch small problems early and recommend the simplest repair that will last.</p>
+<p>If your gums are bleeding, swollen or pulling away from the teeth, gum health is checked before a crown is planned. Read <a href="/blog/gum-disease-before-or-after-crowns.html">whether to treat gum disease before or after dental crowns</a>.</p>
 <h2>Should I get a filling or a crown?</h2>
 <p>Small and medium cavities can usually be repaired with a filling. When a large part of the tooth is damaged or the tooth is cracked, a crown protects it better and helps prevent it from breaking. Dr. Holcombe also offers tooth-colored resin composite fillings that repair cavities and small chips while matching the natural color of your tooth.</p>
 <h2>What happens when you get a crown?</h2>
@@ -257,5 +264,155 @@ ARTICLES = [
         ],
         "cta_title": "Schedule a visit about your crown",
         "cta": """If you have a cracked tooth, a large filling that's breaking down, or a crown that came loose, we can take a look and explain your options. Read more about <a href="/crowns-bridges.html">crowns, bridges and fillings</a>, then <a href="/contact.html">request an appointment</a> or call 828-684-3839, Monday–Thursday, 8:00am–5:00pm.""",
+    },
+    {
+        "slug": "all-on-4-vs-snap-in-dentures-asheville",
+        "date_published": "2026-12-28",
+        "date_modified": "2026-12-28",
+        "title": "All-on-4 Fixed Hybrid vs. Snap-In Dentures | Asheville",
+        "meta": "Fixed hybrid vs. snap-in dentures: compare how each stays in, cleaning and fit. Talk through your options with Dr. Holcombe in Asheville: 828-684-3839.",
+        "h1": "All-on-4 fixed hybrid dental implants vs. implant-retained (snap-in) dentures: which should I choose?",
+        "crumb": "All-on-4 Fixed Hybrid vs. Snap-In Dentures",
+        "card": "Compare how a fixed hybrid and a snap-in denture stay in, how you clean them, and which may fit you.",
+        "image": "implants.jpg",
+        "reviewed_by": "Dr. Zachary S. Holcombe, DMD",
+        "services": [
+            ("dental-implants.html", "Implant Restorations"),
+            ("dentures.html", "Complete & Partial Dentures"),
+            ("blog/hybrid-implant-dentures-asheville.html", "Hybrid Implant Dentures"),
+            ("periodontics.html", "Gum Disease Treatment"),
+            ("emergency-dentistry.html", "Emergency Dentistry"),
+        ],
+        "body": """
+<p class="lead"><strong>Choose a fixed hybrid (often called All-on-4) if you want a full arch of teeth that is screwed onto implants and stays in; choose implant-retained snap-in dentures if you want a more stable denture that you can still remove for cleaning.</strong></p>
+<p><strong>The best choice depends on your jawbone and gum health, how you feel about removing your teeth, cleaning needs, and cost, which Dr. Holcombe can review with you at an exam.</strong></p>
+<h2>Fixed hybrid vs. snap-in dentures at a glance</h2>
+<div class="svc-table-wrap"><table class="svc-table svc-table--stack">
+<thead><tr><th></th><th>Fixed hybrid (often called All-on-4)</th><th>Implant-retained (snap-in) denture</th><th>Traditional complete denture</th></tr></thead>
+<tbody>
+<tr><td data-label="Comparison">How it stays in</td><td data-label="Fixed hybrid (often called All-on-4)">Screwed onto dental implants</td><td data-label="Implant-retained (snap-in) denture">Implants act as anchors so the denture "snaps" into place</td><td data-label="Traditional complete denture">Rests on the gums</td></tr>
+<tr><td data-label="Comparison">Do you take it out?</td><td data-label="Fixed hybrid (often called All-on-4)">No, it stays in</td><td data-label="Implant-retained (snap-in) denture">Yes, it is removable</td><td data-label="Traditional complete denture">Yes, it is removable</td></tr>
+<tr><td data-label="Comparison">Often a good fit for</td><td data-label="Fixed hybrid (often called All-on-4)">Patients who want teeth that don't come out</td><td data-label="Implant-retained (snap-in) denture">Patients who want a more stable, secure denture</td><td data-label="Traditional complete denture">Patients missing all teeth in an arch</td></tr>
+<tr><td data-label="Comparison">Size and feel</td><td data-label="Fixed hybrid (often called All-on-4)">More stable and smaller than a traditional denture</td><td data-label="Implant-retained (snap-in) denture">Denture shape, held by implant attachments</td><td data-label="Traditional complete denture">Denture shape, held by the gums</td></tr>
+<tr><td data-label="Comparison">Cleaning</td><td data-label="Fixed hybrid (often called All-on-4)">Clean around the implants and restoration as instructed</td><td data-label="Implant-retained (snap-in) denture">Remove and clean daily; clean around the implants</td><td data-label="Traditional complete denture">Remove and clean daily</td></tr>
+</tbody>
+</table></div>
+<p>Source for the rows: Dr. Holcombe's implant, dentures and hybrid implant denture pages.</p>
+<h2>Questions to ask before you choose</h2>
+<ul class="checklist checklist--single">
+<li><strong>Do I want teeth I can remove?</strong> A fixed hybrid stays in; a snap-in denture comes out.</li>
+<li><strong>How will I clean it?</strong> Ask how to clean under a fixed restoration and how to care for a removable one.</li>
+<li><strong>Are my gums healthy?</strong> The office says active gum disease is treated first.</li>
+<li><strong>Is there enough jawbone?</strong> Good candidates generally have healthy gums and enough jawbone to support implants.</li>
+<li><strong>Could healing be affected?</strong> Smoking, uncontrolled diabetes and some medications can affect healing.</li>
+<li><strong>How many implants?</strong> The office says implant bridges and fixed hybrids can replace several teeth using fewer implants.</li>
+<li><strong>What does each option cost?</strong> Ask for a written treatment plan. The office files insurance for you and offers financing through CareCredit and Cherry.</li>
+</ul>
+<p><strong>Red flags:</strong> choosing based on price alone without an exam and X-rays, no explanation of who places the implants, no discussion of cleaning and maintenance, or skipping gum disease treatment.</p>
+<h2>Comparing full-arch options with Dr. Holcombe in Asheville</h2>
+<p>Dr. Zachary S. Holcombe, DMD provides <a href="/dental-implants.html">implant restorations</a> in South Asheville, including snap-in dentures and fixed hybrids. The office explains that implants can be used as attachments for dentures, allowing them to "snap" into place, and that a fixed hybrid replaces all or most of the teeth in an arch and is screwed into place on the implants. It describes the fixed hybrid as more stable and smaller than a traditional denture, which can make it a good alternative for patients who struggle with a gag reflex.</p>
+<p>The implant post is placed by a surgical specialist, and the office helps coordinate care from the first consultation to the finished smile. For more detail, read <a href="/blog/hybrid-implant-dentures-asheville.html">hybrid implant dentures in Asheville</a> or see <a href="/dentures.html">complete and partial dentures</a>.</p>
+<p><strong>Request an appointment:</strong> call 828-684-3839 or use <a href="/contact.html">zacharysholcombe.com/contact.html</a>. Zachary Holcombe D.M.D. General Dentistry, 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803. Monday–Thursday, 8:00 a.m.–5:00 p.m.; closed Friday–Sunday.</p>
+""",
+        "faqs": [
+            ("What is the difference between a snap-in denture and a fixed hybrid?",
+             "With a snap-in denture, implants act as anchors so the denture snaps into place, and the denture can be removed. A fixed hybrid is screwed onto implants and stays in. Dr. Holcombe's office offers both."),
+            ("Is All-on-4 the same as a fixed hybrid?",
+             "\"All-on-4\" is a common name patients use for a full-arch fixed restoration on implants. Dr. Holcombe's office describes a fixed hybrid as a full set of replacement teeth screwed onto dental implants that you don't take out."),
+            ("Can implants make my current denture more secure?",
+             "Yes. Dr. Holcombe's office says implants placed in the jaw can act as attachments that hold a denture firmly in place. A few implants can serve as attachments for a snap-in denture or support a fixed hybrid."),
+            ("Do I need one implant for every missing tooth?",
+             "Not necessarily. The office says implant bridges and fixed hybrids can replace several teeth using fewer implants. The number is decided after an exam."),
+            ("How do I care for implant-supported teeth?",
+             "Implants can't get cavities, but the gums and bone around them can become inflamed. Brush twice a day, clean around the implants daily, and keep regular cleanings and checkups."),
+        ],
+        "sources": [
+            ("Dr. Holcombe, Dental Implant Restorations", "/dental-implants.html"),
+            ("Dr. Holcombe, Complete & Partial Dentures", "/dentures.html"),
+            ("Dr. Holcombe, Hybrid Implant Dentures in Asheville", "/blog/hybrid-implant-dentures-asheville.html"),
+            ("American Dental Association, MouthHealthy: Implants", "https://www.mouthhealthy.org/all-topics-a-z/implants"),
+            ("American Dental Association, MouthHealthy: Dentures", "https://www.mouthhealthy.org/all-topics-a-z/dentures"),
+            ("Buyer question, Reddit r/Dentistry", "https://www.reddit.com/r/Dentistry/comments/6hzc8n/all_on_4_dental_implants_or_implant_retained"),
+        ],
+        "cta_title": "Talk through your options",
+        "cta": """If you are comparing a fixed hybrid and snap-in dentures, Dr. Holcombe can review your jawbone, gums and cleaning needs at an exam. <a href="/contact.html">Request an appointment</a> or call 828-684-3839, Monday–Thursday, 8:00am–5:00pm.""",
+    },
+    {
+        "slug": "gum-disease-before-or-after-crowns",
+        "date_published": "2026-12-28",
+        "date_modified": "2026-12-28",
+        "title": "Treat Gum Disease Before or After Dental Crowns? | Asheville",
+        "meta": "Treat gum disease before dental crowns: healthy gums help crowns fit and last. Learn the signs and steps. Asheville appointments: 828-684-3839.",
+        "h1": "Should you treat gum disease before or after getting dental crowns?",
+        "crumb": "Gum Disease Before or After Crowns",
+        "card": "Why gum disease is treated before a crown, the signs to watch for, and the usual order of care.",
+        "image": "periodontics.jpg",
+        "reviewed_by": "Dr. Zachary S. Holcombe, DMD",
+        "services": [
+            ("periodontics.html", "Gum Disease Treatment"),
+            ("crowns-bridges.html", "Crowns, Bridges & Fillings"),
+            ("blog/dental-crowns-asheville.html", "Dental Crowns in Asheville"),
+            ("blog/scaling-and-root-planing-asheville.html", "Scaling and Root Planing"),
+            ("preventive-care.html", "Diagnostic & Preventive Care"),
+            ("emergency-dentistry.html", "Emergency Dentistry"),
+        ],
+        "body": """
+<p class="lead"><strong>Before. Gum disease should be treated and brought under control before a dental crown is placed, because healthy gums give the crown a stable, clean foundation and help it fit and last.</strong></p>
+<p><strong>Dr. Holcombe's office says that if you have active gum disease, it is treated first, and gum health is checked as part of planning restorative work such as crowns.</strong></p>
+<h2>Gum treatment and crowns: how the order usually works</h2>
+<div class="svc-table-wrap"><table class="svc-table svc-table--stack">
+<thead><tr><th>Step</th><th>What happens</th><th>Why it matters for a crown</th></tr></thead>
+<tbody>
+<tr><td data-label="Step">1. Exam and gum check</td><td data-label="What happens">The office measures pockets around each tooth and takes X-rays to check bone levels</td><td data-label="Why it matters for a crown">Finds gum disease that may not be obvious</td></tr>
+<tr><td data-label="Step">2. Treat active gum disease</td><td data-label="What happens">Deep cleaning (scaling and root planing), or other periodontal treatment if needed</td><td data-label="Why it matters for a crown">Reduces inflammation so gums can heal</td></tr>
+<tr><td data-label="Step">3. Let gums heal and recheck</td><td data-label="What happens">Follow-up to see how the gums respond</td><td data-label="Why it matters for a crown">Gums that are still swollen or bleeding can affect fit</td></tr>
+<tr><td data-label="Step">4. Prepare and place the crown</td><td data-label="What happens">The tooth is shaped, a temporary crown protects it, then the permanent crown is cemented</td><td data-label="Why it matters for a crown">A stable gum line helps the crown fit and look natural</td></tr>
+<tr><td data-label="Step">5. Maintain</td><td data-label="What happens">Regular cleanings, sometimes more often than twice a year after gum treatment</td><td data-label="Why it matters for a crown">Protects the tooth and gums around the crown</td></tr>
+</tbody>
+</table></div>
+<h2>Signs your gums may need attention before a crown</h2>
+<ul class="checklist checklist--single">
+<li><strong>Bleeding gums</strong> when you brush or floss.</li>
+<li><strong>Gums pulling away</strong> from the teeth.</li>
+<li><strong>Bleeding or swelling around an existing crown.</strong></li>
+<li><strong>Loose teeth,</strong> which can happen as gum disease destroys supporting bone.</li>
+<li><strong>Bad breath or tenderness</strong> that doesn't go away.</li>
+</ul>
+<h2>Questions to ask your dentist</h2>
+<ul class="checklist checklist--single">
+<li>Are my gums healthy enough for a crown now?</li>
+<li>Do I need a deep cleaning or other gum treatment first?</li>
+<li>How long should we wait after gum treatment before placing the crown?</li>
+<li>How often will I need cleanings afterward?</li>
+<li>How will we keep the gums around the crown healthy?</li>
+</ul>
+<p><strong>Red flags:</strong> a crown planned without any gum check, bleeding gums dismissed without an exam, or no follow-up plan after gum treatment.</p>
+<h2>Gum care and crowns at Dr. Holcombe's office in Asheville</h2>
+<p>Dr. Zachary S. Holcombe, DMD provides <a href="/periodontics.html">gum disease treatment</a> and <a href="/crowns-bridges.html">crowns, bridges and fillings</a> in South Asheville. The office describes gum disease as slow but progressive, swelling the gums and destroying the bone that supports the teeth, and notes that once bone is lost, it does not regenerate. Treatment can include scaling and root planing, surgical treatment when deep cleaning isn't enough, medication placed into gum pockets, and gum contouring.</p>
+<p>For crowns, the office explains that a crown is a custom cap that covers the visible part of a tooth and protects a cracked, weakened or heavily filled tooth. The crown process includes evaluating the tooth, shaping it, placing a temporary crown, then checking and cementing the permanent crown. Read more in <a href="/blog/dental-crowns-asheville.html">dental crowns in Asheville</a> and <a href="/blog/scaling-and-root-planing-asheville.html">scaling and root planing in Asheville</a>.</p>
+<p><strong>Request an appointment:</strong> call 828-684-3839 or use <a href="/contact.html">zacharysholcombe.com/contact.html</a>. Zachary Holcombe D.M.D. General Dentistry, 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803. Monday–Thursday, 8:00 a.m.–5:00 p.m.; closed Friday–Sunday.</p>
+""",
+        "faqs": [
+            ("Should gum disease be treated before getting a dental crown?",
+             "Yes. Treating active gum disease first helps create healthy, stable gums around the tooth before the crown is placed. Dr. Holcombe's office says active gum disease is treated first."),
+            ("Why are my gums bleeding around a dental crown?",
+             "Bleeding gums can be a sign of gum inflammation or gum disease, including around a crown. Dr. Holcombe's office lists gums that bleed when you brush or floss as a sign of gum disease, so schedule an exam to find the cause."),
+            ("What is scaling and root planing?",
+             "It is a deep cleaning that removes plaque and calculus from below the gumline and smooths the root surfaces so the gums can heal and reattach. The area is numbed for comfort."),
+            ("How often will I need cleanings after gum treatment?",
+             "Many patients with a history of gum disease need maintenance cleanings more often than twice a year. Dr. Holcombe recommends a schedule based on how your gums respond."),
+            ("Can gum disease cause tooth loss?",
+             "Yes. As gum disease destroys the supporting bone, teeth can loosen, shift and eventually be lost. Early treatment matters because lost bone does not grow back."),
+        ],
+        "sources": [
+            ("Dr. Holcombe, Gum Disease Treatment (Periodontics)", "/periodontics.html"),
+            ("Dr. Holcombe, Dental Crowns, Bridges & Fillings", "/crowns-bridges.html"),
+            ("Dr. Holcombe, Dental Crowns in Asheville", "/blog/dental-crowns-asheville.html"),
+            ("Dr. Holcombe, Dental Implant Restorations (active gum disease treated first)", "/dental-implants.html"),
+            ("Buyer question, Reddit r/askdentists", "https://www.reddit.com/r/askdentists/comments/143z4zs/treat_gums_before_or_after_getting_crowns/"),
+            ("Related buyer question, Reddit r/askdentists", "https://www.reddit.com/r/askdentists/comments/1aouy7e/bleeding_gums_after_crowns"),
+        ],
+        "cta_title": "Schedule a gum and crown visit",
+        "cta": """If you need a crown and your gums bleed, feel tender, or have been treated for gum disease, we can check your gums and explain the next step. <a href="/contact.html">Request an appointment</a> or call 828-684-3839, Monday–Thursday, 8:00am–5:00pm.""",
     },
 ]

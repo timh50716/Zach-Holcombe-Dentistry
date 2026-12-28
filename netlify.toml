@@ -1811,6 +1811,30 @@
   force = true
 
 [[redirects]]
+  from = "/blog/all-on-4-vs-snap-in-dentures-asheville"
+  to = "/blog/all-on-4-vs-snap-in-dentures-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/all-on-4-vs-snap-in-dentures-asheville/"
+  to = "/blog/all-on-4-vs-snap-in-dentures-asheville.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/gum-disease-before-or-after-crowns"
+  to = "/blog/gum-disease-before-or-after-crowns.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/gum-disease-before-or-after-crowns/"
+  to = "/blog/gum-disease-before-or-after-crowns.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/wp-content/uploads/2017/10/Patient-Information-Form.pdf"
   to = "/assets/forms/patient-information-form.pdf"
   status = 301

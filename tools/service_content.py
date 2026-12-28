@@ -152,7 +152,7 @@ SERVICE_CONTENT = {
             ("Implant Restorations We Offer", h3_list([
                 ("Implant Crowns and Bridges", "These are similar to a traditional crown or bridge, except the restoration sits on the implant instead of your natural tooth."),
                 ("Implant Attachments for Dentures", f"Implants can be used as attachments for {link('dentures', 'traditional dentures')}, allowing them to “snap” into place. This increases the stability and retention of the denture."),
-                ("Fixed Hybrids", f"A fixed hybrid replaces all or most of the teeth in an arch. Unlike a denture, you don’t take it out — it is screwed into place on the implants. It is more stable and smaller than a traditional denture, making it a great alternative for patients who struggle with a gag reflex. Compare options in our guide to {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures in Asheville')}."),
+                ("Fixed Hybrids", f"A fixed hybrid replaces all or most of the teeth in an arch. Unlike a denture, you don’t take it out — it is screwed into place on the implants. It is more stable and smaller than a traditional denture, making it a great alternative for patients who struggle with a gag reflex. Compare options in our guide to {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures in Asheville')}, or see {link('blog/all-on-4-vs-snap-in-dentures-asheville', 'All-on-4 fixed hybrid vs. snap-in dentures')}."),
             ])),
             ("Benefits of Dental Implants", bullets([
                 "Look, feel and function much like natural teeth",
@@ -201,7 +201,7 @@ SERVICE_CONTENT = {
                 ("Complete Dentures", "A full set of replacement teeth for the upper jaw, lower jaw or both, for patients who are missing all of their teeth in an arch."),
                 ("Partial Dentures", "A removable appliance that fills the gaps left by missing teeth and attaches to your remaining natural teeth. It also helps keep those teeth from shifting."),
                 ("Implant-Retained (Snap-In) Dentures", f"Implants act as anchors so your denture “snaps” into place, improving stability and chewing. <a href=\"/dental-implants.html\">Learn about dental implants</a>."),
-                ("Fixed Hybrids", f"For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch. Learn more about {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures')} and {link('dental-implants', 'implant restorations')}."),
+                ("Fixed Hybrids", f"For patients who want teeth that don’t come out, a fixed hybrid screws onto implants and replaces all or most of the teeth in an arch. Learn more about {link('blog/hybrid-implant-dentures-asheville', 'hybrid implant dentures')} and {link('dental-implants', 'implant restorations')}, or compare {link('blog/all-on-4-vs-snap-in-dentures-asheville', 'All-on-4 fixed hybrid vs. snap-in dentures')}."),
             ])),
             ("Signs Dentures May Help", bullets([
                 "You are missing several teeth or all teeth in an arch",
@@ -320,7 +320,7 @@ SERVICE_CONTENT = {
             ])),
             ("Keeping Your Gums Healthy After Treatment",
              "<p>Gum disease can be controlled, but it needs ongoing care. Many patients need periodontal maintenance cleanings more often than twice a year. At home, brush twice daily, clean between your teeth every day and avoid tobacco.</p>"
-             f"<p>Healthy gums are also important if you’re considering {link('dental-implants', 'dental implants')}, since the tissue around implants can become inflamed too.</p>"),
+             f"<p>Healthy gums are also important if you’re considering {link('dental-implants', 'dental implants')}, since the tissue around implants can become inflamed too. If you need a crown, read {link('blog/gum-disease-before-or-after-crowns', 'whether to treat gum disease before or after dental crowns')}.</p>"),
         ],
         steps_title="What to Expect",
         steps=[
@@ -407,7 +407,7 @@ SERVICE_CONTENT.update({
         ],
         sections=[
             ("Restorative Treatments We Offer", h3_list([
-                ("Dental Crowns", f"A crown is a custom cap that covers the entire visible part of a tooth. It protects a cracked, weakened or heavily filled tooth, restores its shape and improves its appearance. Crowns are also used to protect a tooth after a {link('root-canals', 'root canal')} and to restore {link('dental-implants', 'dental implants')}. If you are weighing appearance-focused options, see {link('cosmetic-dentistry', 'cosmetic dentistry')}. For a patient guide, read {link('blog/dental-crowns-asheville', 'dental crowns in Asheville')}."),
+                ("Dental Crowns", f"A crown is a custom cap that covers the entire visible part of a tooth. It protects a cracked, weakened or heavily filled tooth, restores its shape and improves its appearance. Crowns are also used to protect a tooth after a {link('root-canals', 'root canal')} and to restore {link('dental-implants', 'dental implants')}. If you are weighing appearance-focused options, see {link('cosmetic-dentistry', 'cosmetic dentistry')}. For a patient guide, read {link('blog/dental-crowns-asheville', 'dental crowns in Asheville')}. If your gums need care first, read {link('blog/gum-disease-before-or-after-crowns', 'whether to treat gum disease before or after dental crowns')}."),
                 ("Dental Bridges", "A bridge replaces one or more missing teeth by anchoring a replacement tooth to the teeth on each side of the gap. It restores your bite, helps you chew comfortably and keeps neighboring teeth from drifting."),
                 ("Tooth-Colored Fillings", "Resin composite fillings repair cavities and small chips while matching the natural color of your tooth, so they’re hard to notice."),
             ])),
