@@ -16,7 +16,7 @@ OUT = Path(sys.argv[1])
 
 # Production domain used for canonical URLs, schema, sitemap and llms.txt.
 SITE = "https://zacharysholcombe.com"  # primary domain on Netlify (www redirects here)
-UPDATED_ISO = "2026-12-27"
+UPDATED_ISO = "2026-12-28"
 UPDATED_TEXT = "December 2026"
 PRACTICE = "Zachary Holcombe D.M.D. General Dentistry"
 
@@ -694,8 +694,8 @@ home = f"""<section class="hero">
 <section class="section">
   <div class="container">
     <h2 class="center">From Our Blog</h2>
-    <p class="section__intro">Patient guides on gum treatment, implant dentures and dental crowns from our Asheville office.</p>
-    <div class="cards cards--blog">{"".join(f'<div class="card"><div class="card__head">{a["h1"].split(":")[0]}</div><p>{a["card"]}</p><a class="btn" href="/blog/{a["slug"]}.html">Read the article</a></div>' for a in ARTICLES)}</div>
+    <p class="section__intro">Patient guides on gum treatment, implant dentures, dental crowns and related care from our Asheville office.</p>
+    <div class="cards cards--blog">{"".join(f'<div class="card"><div class="card__head">{a.get("crumb") or a["h1"].split(":")[0]}</div><p>{a["card"]}</p><a class="btn" href="/blog/{a["slug"]}.html">Read the article</a></div>' for a in ARTICLES)}</div>
     <p class="center faq-more"><a class="btn" href="/blog.html">See all articles</a></p>
   </div>
 </section>
@@ -868,11 +868,11 @@ def doctor_box(name):
 
 
 RELATED_READING = {
-    "periodontics": ["scaling-and-root-planing-asheville"],
-    "preventive-care": ["scaling-and-root-planing-asheville"],
-    "dental-implants": ["hybrid-implant-dentures-asheville"],
-    "dentures": ["hybrid-implant-dentures-asheville"],
-    "crowns-bridges": ["dental-crowns-asheville"],
+    "periodontics": ["scaling-and-root-planing-asheville", "gum-disease-before-or-after-crowns"],
+    "preventive-care": ["scaling-and-root-planing-asheville", "gum-disease-before-or-after-crowns"],
+    "dental-implants": ["hybrid-implant-dentures-asheville", "all-on-4-vs-snap-in-dentures-asheville"],
+    "dentures": ["hybrid-implant-dentures-asheville", "all-on-4-vs-snap-in-dentures-asheville"],
+    "crowns-bridges": ["dental-crowns-asheville", "gum-disease-before-or-after-crowns"],
 }
 ARTICLE_BY_SLUG = {a["slug"]: a for a in ARTICLES}
 
@@ -893,7 +893,7 @@ def related_reading_block(slug):
     if not articles:
         return ""
     cards = "".join(
-        f'<a class="related__card" href="/blog/{a["slug"]}.html"><strong>{a["h1"].split(":")[0]}</strong><span>{a["card"]}</span></a>'
+        f'<a class="related__card" href="/blog/{a["slug"]}.html"><strong>{a.get("crumb") or a["h1"].split(":")[0]}</strong><span>{a["card"]}</span></a>'
         for a in articles)
     return f"""<section class="svc-sec" aria-labelledby="reading-title">
   <h2 id="reading-title">Related Reading</h2>
@@ -1199,7 +1199,7 @@ page("faq.html", "Dental FAQs | Asheville Dentist Dr. Zachary Holcombe",
 blog_cards = "".join(
     f"""<a class="svc-card" href="/blog/{a['slug']}.html">
   {f'<img src="/assets/img/{a["image"]}" alt="{a["h1"]}" loading="lazy" width="600" height="400">' if a.get("image") else f'<div class="svc-card__art">{MARK}</div>'}
-  <div class="svc-card__body"><h3>{a["h1"].split(":")[0]}</h3><p>{a["card"]}</p><span class="svc-card__more">Read the article &rarr;</span></div>
+  <div class="svc-card__body"><h3>{a.get("crumb") or a["h1"].split(":")[0]}</h3><p>{a["card"]}</p><span class="svc-card__more">Read the article &rarr;</span></div>
 </a>""" for a in ARTICLES)
 
 blog_index = f"""<section class="page-hero">
@@ -1218,7 +1218,7 @@ blog_index = f"""<section class="page-hero">
 </section>
 {cta_band("Have a Question About Your Care?", "Request an appointment or call the office and we’ll help you decide on the next step.")}"""
 page("blog.html", "Dental Blog | Asheville Patient Guides | Dr. Holcombe",
-     "Patient guides on scaling and root planing, hybrid implant dentures and dental crowns from Dr. Zachary Holcombe in Asheville, NC.",
+     "Patient guides on scaling and root planing, hybrid implant dentures, snap-in dentures, dental crowns and gum care from Dr. Zachary Holcombe in Asheville, NC.",
      blog_index, crumbs=[("Blog", "blog.html")], page_type="CollectionPage", priority="0.7",
      webpage_extra={"mainEntity": {
          "@type": "ItemList",
@@ -1232,14 +1232,48 @@ page("blog.html", "Dental Blog | Asheville Patient Guides | Dr. Holcombe",
 def article_page(article):
     filename = f"blog/{article['slug']}.html"
     url = abs_url(filename)
+    crumb_name = article.get("crumb") or article["h1"].split(":")[0]
+    published = article.get("date_published", UPDATED_ISO)
+    modified = article.get("date_modified", published)
     faqs = "".join(
         f'<details class="faq"><summary><h3>{q}</h3></summary><div class="faq__a"><p>{a}</p></div></details>'
         for q, a in article["faqs"])
     service_links = " · ".join(f'<a href="/{href}">{label}</a>' for href, label in article["services"])
     img = article.get("image")
+    sources = article.get("sources") or []
+    sources_html = ""
+    if sources:
+        items = "".join(f'<li><a href="{href}">{label}</a></li>' for label, href in sources)
+        sources_html = f"""<section class="svc-sec" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ul class="checklist checklist--single">{items}</ul>
+      </section>"""
+    reviewed_by = article.get("reviewed_by")
+    disclaimer = (
+        f"Care provided by Dr. Zachary S. Holcombe, DMD. Medically reviewed by {reviewed_by}. "
+        "This article is for general information and doesn't replace an exam."
+        if reviewed_by else
+        "This article is for general information and doesn't replace an exam. Call us to discuss your specific needs."
+    )
+    posting = {
+        "@type": "BlogPosting",
+        "@id": f"{url}#article",
+        "headline": article["h1"],
+        "description": article["meta"],
+        "url": url,
+        "datePublished": published,
+        "dateModified": modified,
+        "author": {"@id": DENTIST_ID},
+        "publisher": {"@id": DENTIST_ID},
+        "mainEntityOfPage": {"@id": f"{url}#webpage"},
+        "inLanguage": "en-US",
+        **({"image": f"{SITE}/assets/img/{img}"} if img else {}),
+    }
+    if reviewed_by:
+        posting["reviewedBy"] = {"@id": DOCTOR_ID}
     body = f"""<section class="page-hero">
   <div class="container">
-    {crumb(("Blog", "blog.html"), (article["h1"].split(":")[0], None))}
+    {crumb(("Blog", "blog.html"), (crumb_name, None))}
     <h1>{article["h1"]}</h1>
     <p>{article["card"]}</p>
   </div>
@@ -1254,35 +1288,23 @@ def article_page(article):
         <h2 id="faq-title">Frequently asked questions</h2>
         {faqs}
       </section>
+      {sources_html}
       <section class="svc-sec">
         <h2>{article["cta_title"]}</h2>
         <p>{article["cta"]}</p>
         <p>Related pages: {service_links} · <a href="/contact.html">Contact</a> · <a href="/blog.html">Blog</a></p>
         <p>Zachary Holcombe D.M.D. General Dentistry · 1944 Hendersonville Rd., Suite B-2, Asheville, NC 28803 · 828-684-3839</p>
-        <p class="page-meta"><em>This article is for general information and doesn't replace an exam. Call us to discuss your specific needs.</em></p>
+        <p class="page-meta"><em>{disclaimer}</em></p>
       </section>
     </article>
   </div>
 </section>
 {cta_band("Ready to Schedule a Visit?", "Request an appointment or call 828-684-3839, Monday–Thursday, 8:00am–5:00pm.")}"""
     page(filename, article["title"], article["meta"], body,
-         crumbs=[("Blog", "blog.html"), (article["h1"].split(":")[0], filename)],
-         page_type="WebPage", priority="0.6", og_type="article",
+         crumbs=[("Blog", "blog.html"), (crumb_name, filename)],
+         page_type="WebPage", priority="0.6", og_type="article", updated_iso=modified,
          nodes=[
-             {
-                 "@type": "BlogPosting",
-                 "@id": f"{url}#article",
-                 "headline": article["h1"],
-                 "description": article["meta"],
-                 "url": url,
-                 "datePublished": UPDATED_ISO,
-                 "dateModified": UPDATED_ISO,
-                 "author": {"@id": DENTIST_ID},
-                 "publisher": {"@id": DENTIST_ID},
-                 "mainEntityOfPage": {"@id": f"{url}#webpage"},
-                 "inLanguage": "en-US",
-                 **({"image": f"{SITE}/assets/img/{img}"} if img else {}),
-             },
+             posting,
              {
                  "@type": "FAQPage",
                  "@id": f"{url}#faq",
@@ -1519,7 +1541,7 @@ svc_lines = "\n".join(f"- [{plain(name)}]({abs_url(slug + '.html')}): {summary}"
 - [Insurance & Financing]({abs_url('new-patients.html')}#insurance): insurance filing and CareCredit / Cherry financing
 - [All Services]({abs_url('services.html')}): overview of every service
 - [FAQs]({abs_url('faq.html')}): new patients, insurance, financing, emergencies, children and scheduling
-- [Blog]({abs_url('blog.html')}): patient guides on gum treatment, hybrid implant dentures and dental crowns
+- [Blog]({abs_url('blog.html')}): patient guides on gum treatment, hybrid implant dentures, snap-in dentures, dental crowns and related care
 - [Privacy Policy]({abs_url('privacy-policy.html')}): how this website handles appointment-request and analytics information
 - [Terms & Conditions]({abs_url('terms-and-conditions.html')}): terms for using this website
 - [Entity Map]({SITE}/entitymap.html): human-readable index of the practice, dentist, services and places
@@ -1559,9 +1581,13 @@ full.append(
 )
 for article in ARTICLES:
     faq_md = "\n\n".join(f"**{q}**\n{a}" for q, a in article["faqs"])
+    sources_md = ""
+    if article.get("sources"):
+        sources_md = "\n\n### Sources\n\n" + "\n".join(
+            f"- [{label}]({href})" for label, href in article["sources"])
     full.append(
         f"## {article['h1']}\n\nURL: {abs_url('blog/' + article['slug'] + '.html')}\n\n"
-        f"{md(article['body'])}\n\n### Frequently Asked Questions\n\n{faq_md}"
+        f"{md(article['body'])}\n\n### Frequently Asked Questions\n\n{faq_md}{sources_md}"
     )
 (OUT / "llms-full.txt").write_text("\n\n---\n\n".join(full) + "\n", encoding="utf-8")
 

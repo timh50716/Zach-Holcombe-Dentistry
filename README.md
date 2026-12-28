@@ -27,6 +27,8 @@ All colors and fonts are CSS variables at the top of `assets/css/styles.css`.
 | `blog/scaling-and-root-planing-asheville.html` | Scaling and root planing guide |
 | `blog/hybrid-implant-dentures-asheville.html` | Hybrid implant dentures guide |
 | `blog/dental-crowns-asheville.html` | Dental crowns guide |
+| `blog/all-on-4-vs-snap-in-dentures-asheville.html` | All-on-4 fixed hybrid vs. snap-in dentures |
+| `blog/gum-disease-before-or-after-crowns.html` | Gum disease treatment before or after crowns |
 | `entitymap.html` / `entitymap.json` | Published Entity Map |
 
 All text, reviews, photos, the logo and the PDF forms come from the current
