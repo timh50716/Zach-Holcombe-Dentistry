@@ -452,7 +452,7 @@ def footer():
 
 
 def page(filename, title, description, body, crumbs=(), page_type="WebPage", nodes=(), webpage_extra=None,
-         priority="0.7", noindex=False, updated_iso=None, og_type="website", extra_head=""):
+         priority="0.7", noindex=False, updated_iso=None, og_type="website", extra_head="", og_image=None):
     """Write one page. crumbs: (name, filename) pairs after Home, used for BreadcrumbList schema."""
     url = abs_url(filename)
     lastmod = updated_iso or UPDATED_ISO
@@ -484,6 +484,7 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
     graph.extend(nodes)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     t, d = htmllib.escape(title), htmllib.escape(description)
+    share_image = og_image or f"{SITE}/assets/video/hero-poster.jpg"
     if noindex:
         seo = '<meta name="robots" content="noindex, follow">'
     else:
@@ -496,11 +497,11 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/video/hero-poster.jpg">
+<meta property="og:image" content="{share_image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="{SITE}/assets/video/hero-poster.jpg">"""
+<meta name="twitter:image" content="{share_image}">"""
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1303,6 +1304,7 @@ def article_page(article):
     page(filename, article["title"], article["meta"], body,
          crumbs=[("Blog", "blog.html"), (crumb_name, filename)],
          page_type="WebPage", priority="0.6", og_type="article", updated_iso=modified,
+         og_image=(f"{SITE}/assets/img/{img}" if img and article.get("og_image") else None),
          nodes=[
              posting,
              {

@@ -274,7 +274,8 @@ ARTICLES = [
         "h1": "All-on-4 fixed hybrid dental implants vs. implant-retained (snap-in) dentures: which should I choose?",
         "crumb": "All-on-4 Fixed Hybrid vs. Snap-In Dentures",
         "card": "Compare how a fixed hybrid and a snap-in denture stay in, how you clean them, and which may fit you.",
-        "image": "implants.jpg",
+        "image": "blog-all-on-4-vs-snap-in-dentures.jpg",
+        "og_image": True,
         "reviewed_by": "Dr. Zachary S. Holcombe, DMD",
         "services": [
             ("dental-implants.html", "Implant Restorations"),
@@ -346,7 +347,8 @@ ARTICLES = [
         "h1": "Should you treat gum disease before or after getting dental crowns?",
         "crumb": "Gum Disease Before or After Crowns",
         "card": "Why gum disease is treated before a crown, the signs to watch for, and the usual order of care.",
-        "image": "periodontics.jpg",
+        "image": "blog-gum-disease-before-or-after-crowns.jpg",
+        "og_image": True,
         "reviewed_by": "Dr. Zachary S. Holcombe, DMD",
         "services": [
             ("periodontics.html", "Gum Disease Treatment"),
