@@ -1491,6 +1491,8 @@
 
 # Canonical .html URLs. Extensionless and trailing-slash variants 301 to the .html file.
 # Homepage stays /. force = true so the .html file does not shadow the extensionless path.
+# /about.html/ is handled by netlify/edge-functions/html-trailing-slash.js: Netlify
+# normalizes trailing slashes before redirect rules, so a toml rule would loop.
 
 [[redirects]]
   from = "/index.html"
