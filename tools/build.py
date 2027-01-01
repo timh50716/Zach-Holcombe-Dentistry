@@ -410,6 +410,13 @@ ANALYTICS_JS = r"""<script>
       form_submit_text: data.form_submit_text || "",
       page_location: window.location.href
     });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-836338634/ZUg5CLrl1dkdEMqH5o4D",
+        value: 1.0,
+        currency: "USD"
+      });
+    }
   }
   window.addEventListener("pageshow", fireLead);
   window.addEventListener("pagehide", function () { leadSent = false; });
@@ -513,6 +520,12 @@ def page(filename, title, description, body, crumbs=(), page_type="WebPage", nod
   gtag('js', new Date());
 
   gtag('config', 'G-3JXXWYY6PL');
+  gtag('config', 'AW-836338634');
+</script>
+<script>
+  gtag('config', 'AW-836338634/AlLYCLfl1dkdEMqH5o4D', {{
+    'phone_conversion_number': '828-684-3839'
+  }});
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
